@@ -32,7 +32,7 @@ export default function LoginScreen() {
             >
               <Text style={[styles.text, { color: '#1B5E37' }]}>
                 {' '}
-                قم بإنشاءحساب
+                قم بإنشاء حساب
               </Text>
             </Pressable>
           </View>

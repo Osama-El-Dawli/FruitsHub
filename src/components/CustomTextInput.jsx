@@ -16,14 +16,23 @@ export default function CustomTextInput({
   secure = false,
 }) {
   const [hidden, setHidden] = useState(secure);
+  const [focus, setFocus] = useState(false);
 
   return (
-    <View style={[styles.container, style]}>
+    <View
+      style={[styles.container, style, focus && { borderColor: '#1B5E37' }]}
+    >
       <TextInput
         style={styles.input}
         placeholder={placeholder}
         placeholderTextColor="#949D9E"
         value={value}
+        onFocus={() => {
+          setFocus(true);
+        }}
+        onBlur={() => {
+          setFocus(false);
+        }}
         onChangeText={onChangeText}
         secureTextEntry={hidden}
         textAlign="right"

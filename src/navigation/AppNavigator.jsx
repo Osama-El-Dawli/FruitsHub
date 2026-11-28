@@ -7,7 +7,7 @@ export function AppNavigator() {
   return (
     <Stack.Navigator
       screenOptions={{ headerShown: false }}
-      initialRouteName="login"
+      initialRouteName="splash"
     >
       {stackScreens.map(({ screenName, component }) => (
         <Stack.Screen
