@@ -1,10 +1,20 @@
 import { View, StyleSheet } from 'react-native';
-import React from 'react';
+import React, { useEffect } from 'react';
 import Logo from '../../assets/svgs/logo.svg';
 import SplashTop from '../../assets/svgs/splash_top.svg';
 import SplashBottom from '../../assets/svgs/splash_bottom.svg';
+import { useNavigation } from '@react-navigation/native';
 
 export default function SplashScreen() {
+  const navigation = useNavigation();
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      navigation.replace('login');
+    }, 2000);
+    return () => clearTimeout(timer);
+  }, [navigation]);
+
   return (
     <View style={styles.container}>
       <SplashTop style={styles.top} />
