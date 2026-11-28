@@ -1,0 +1,21 @@
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { stackScreens } from './screens';
+
+const Stack = createNativeStackNavigator();
+
+export function AppNavigator() {
+  return (
+    <Stack.Navigator
+      screenOptions={{ headerShown: false }}
+      initialRouteName="login"
+    >
+      {stackScreens.map(({ screenName, component }) => (
+        <Stack.Screen
+          key={screenName}
+          name={screenName}
+          component={component}
+        />
+      ))}
+    </Stack.Navigator>
+  );
+}

@@ -12,6 +12,12 @@
 		761780ED2CA45674006654EE /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761780EC2CA45674006654EE /* AppDelegate.swift */; };
 		761780EF2CA45674006654EF /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761780EE2CA45674006654EF /* SceneDelegate.swift */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
+		F48494F01DFF43369E7070CB /* BootSplash.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 44588466F440432EA8395A22 /* BootSplash.storyboard */; };
+		837D61DA12DA478B976D9645 /* Colors.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5365DE7314DF4F3D9333AB4D /* Colors.xcassets */; };
+		1BF915E5603E4DEF8B222472 /* Cairo-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = ADD77FC845E04EAD898513EA /* Cairo-Bold.ttf */; };
+		1BA95BC2E1A34CAE8AA1EB5F /* Cairo-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 56994F72BB2E49FCAA0560F8 /* Cairo-Medium.ttf */; };
+		46BC5C587E2C4A33A1B44188 /* Cairo-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 7E8569684A7841DD97F35792 /* Cairo-Regular.ttf */; };
+		F10BC9AC84D547FA84568E1E /* Cairo-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 2DB19CB7248F4084B1AA238C /* Cairo-SemiBold.ttf */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -26,6 +32,12 @@
 		761780EE2CA45674006654EF /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SceneDelegate.swift; path = FruitsHub/SceneDelegate.swift; sourceTree = "<group>"; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = FruitsHub/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
+		44588466F440432EA8395A22 /* BootSplash.storyboard */ = {isa = PBXFileReference; name = "BootSplash.storyboard"; path = "FruitsHub/BootSplash.storyboard"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		5365DE7314DF4F3D9333AB4D /* Colors.xcassets */ = {isa = PBXFileReference; name = "Colors.xcassets"; path = "FruitsHub/Colors.xcassets"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = folder.assetcatalog; explicitFileType = undefined; includeInIndex = 0; };
+		ADD77FC845E04EAD898513EA /* Cairo-Bold.ttf */ = {isa = PBXFileReference; name = "Cairo-Bold.ttf"; path = "../src/assets/fonts/Cairo-Bold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		56994F72BB2E49FCAA0560F8 /* Cairo-Medium.ttf */ = {isa = PBXFileReference; name = "Cairo-Medium.ttf"; path = "../src/assets/fonts/Cairo-Medium.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		7E8569684A7841DD97F35792 /* Cairo-Regular.ttf */ = {isa = PBXFileReference; name = "Cairo-Regular.ttf"; path = "../src/assets/fonts/Cairo-Regular.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		2DB19CB7248F4084B1AA238C /* Cairo-SemiBold.ttf */ = {isa = PBXFileReference; name = "Cairo-SemiBold.ttf"; path = "../src/assets/fonts/Cairo-SemiBold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -49,6 +61,8 @@
 				13B07FB61A68108700A75B9A /* Info.plist */,
 				81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */,
 				13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */,
+				44588466F440432EA8395A22 /* BootSplash.storyboard */,
+				5365DE7314DF4F3D9333AB4D /* Colors.xcassets */,
 			);
 			name = FruitsHub;
 			sourceTree = "<group>";
@@ -77,6 +91,7 @@
 				83CBBA001A601CBA00E9B192 /* Products */,
 				2D16E6871FA4F8E400B85C8A /* Frameworks */,
 				BBD78D7AC51CEA395F1C20DB /* Pods */,
+				2299B663AF044B009F71A021 /* Resources */,
 			);
 			indentWidth = 2;
 			sourceTree = "<group>";
@@ -99,6 +114,18 @@
 			);
 			path = Pods;
 			sourceTree = "<group>";
+		};
+		2299B663AF044B009F71A021 /* Resources */ = {
+			isa = "PBXGroup";
+			children = (
+				ADD77FC845E04EAD898513EA /* Cairo-Bold.ttf */,
+				56994F72BB2E49FCAA0560F8 /* Cairo-Medium.ttf */,
+				7E8569684A7841DD97F35792 /* Cairo-Regular.ttf */,
+				2DB19CB7248F4084B1AA238C /* Cairo-SemiBold.ttf */,
+			);
+			name = Resources;
+			sourceTree = "<group>";
+			path = "";
 		};
 /* End PBXGroup section */
 
@@ -162,6 +189,12 @@
 			files = (
 				81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
+				F48494F01DFF43369E7070CB /* BootSplash.storyboard in Resources */,
+				837D61DA12DA478B976D9645 /* Colors.xcassets in Resources */,
+				1BF915E5603E4DEF8B222472 /* Cairo-Bold.ttf in Resources */,
+				1BA95BC2E1A34CAE8AA1EB5F /* Cairo-Medium.ttf in Resources */,
+				46BC5C587E2C4A33A1B44188 /* Cairo-Regular.ttf in Resources */,
+				F10BC9AC84D547FA84568E1E /* Cairo-SemiBold.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
