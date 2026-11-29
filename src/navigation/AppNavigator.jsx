@@ -6,7 +6,10 @@ const Stack = createNativeStackNavigator();
 export function AppNavigator() {
   return (
     <Stack.Navigator
-      screenOptions={{ headerShown: false }}
+      screenOptions={{
+        headerShown: false,
+        contentStyle: { backgroundColor: '#fff' },
+      }}
       initialRouteName="splash"
     >
       {stackScreens.map(({ screenName, component }) => (

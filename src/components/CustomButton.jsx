@@ -1,6 +1,7 @@
 import { View, Text, StyleSheet } from 'react-native';
 import React from 'react';
 import { Pressable } from 'react-native';
+import { PRIMARY } from '../utils/colors';
 
 export default function CustomButton({ text, onPress, style }) {
   return (
@@ -12,10 +13,10 @@ export default function CustomButton({ text, onPress, style }) {
 
 const styles = StyleSheet.create({
   btn: {
-    backgroundColor: '#1B5E37',
+    backgroundColor: PRIMARY,
     padding: 16,
     borderRadius: 16,
-    alignItems: 'center'
+    alignItems: 'center',
   },
   text: {
     fontSize: 16,
