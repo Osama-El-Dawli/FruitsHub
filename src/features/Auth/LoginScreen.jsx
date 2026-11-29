@@ -7,10 +7,12 @@ import {
   ScrollView,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import Google from '../../assets/svgs/google_icon.svg';
 import React from 'react';
 import CustomHeader from '../../components/CustomHeader';
 import LoginForm from './components/LoginForm';
 import { useNavigation } from '@react-navigation/native';
+import { CairoSemiBold } from '../../utils/fonts';
 
 export default function LoginScreen() {
   const navigation = useNavigation();
@@ -36,6 +38,15 @@ export default function LoginScreen() {
               </Text>
             </Pressable>
           </View>
+          <View style={styles.orWrapper}>
+            <View style={styles.line} />
+            <Text style={styles.or}>أو</Text>
+            <View style={styles.line} />
+          </View>
+          <Pressable onPress={() => {}} style={styles.googleContainer}>
+            <Google />
+            <Text style={styles.googleText}>تسجيل بواسطة جوجل</Text>
+          </Pressable>
         </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>
@@ -55,5 +66,32 @@ const styles = StyleSheet.create({
   text: {
     fontSize: 16,
     fontFamily: 'Cairo-SemiBold',
+  },
+  orWrapper: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginTop: 30,
+    marginBottom: 16,
+  },
+  or: {
+    paddingHorizontal: 16,
+    fontSize: 16,
+    fontFamily: CairoSemiBold,
+  },
+  line: { flex: 1, height: 1, backgroundColor: '#DDDFDF' },
+  googleContainer: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    borderWidth: 1,
+    borderColor: '#DDDFDF',
+    borderRadius: 16,
+    padding: 16,
+    marginTop: 16,
+  },
+  googleText: {
+    fontSize: 16,
+    fontFamily: CairoSemiBold,
+    marginHorizontal: 'auto',
   },
 });

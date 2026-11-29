@@ -15,7 +15,7 @@ export default function LoginForm() {
 
 const styles = StyleSheet.create({
   container: {
-    marginTop: 24,
+    marginTop: 30,
   },
   btn: {
     marginVertical: 33,
