@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "686229639288",
+    "project_id": "fruitshubrn",
+    "storage_bucket": "fruitshubrn.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:686229639288:android:27c0dfd1de8d25c80d1d8d",
+        "android_client_info": {
+          "package_name": "com.fruitshub"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDurVrwW6YtGRQvVSEgQV2_l4nvYmINTXM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
