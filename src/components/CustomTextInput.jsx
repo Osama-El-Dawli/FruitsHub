@@ -9,6 +9,7 @@ export default function CustomTextInput({
   onChangeText,
   onBlur,
   secure = false,
+  keyboardType = 'default',
   error,
 }) {
   const [hidden, setHidden] = useState(secure);
@@ -25,13 +26,14 @@ export default function CustomTextInput({
       >
         <TextInput
           style={styles.input}
+          keyboardType={keyboardType}
           placeholder={placeholder}
           placeholderTextColor="#949D9E"
           value={value}
           onFocus={() => setFocus(true)}
-          onBlur={() => {
+          onBlur={event => {
             setFocus(false);
-            onBlur?.();
+            onBlur?.(event);
           }}
           onChangeText={onChangeText}
           secureTextEntry={hidden}

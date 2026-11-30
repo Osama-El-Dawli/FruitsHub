@@ -4,43 +4,41 @@ import {
   isPending,
   isRejected,
 } from '@reduxjs/toolkit';
-import { authThunks } from './authTunks';
+import { authThunks, loginUser } from './authTunks';
 
 const initialState = {
   user: null,
-  initialization: true,
   loading: false,
-  profile: null,
+  error: null,
 };
 
 export const authSlice = createSlice({
   name: 'auth',
   initialState,
   reducers: {
-    setUser: (state, action) => {
-      state.user = action.payload;
-      state.initialization = false;
-      if (!action.payload) {
-        state.profile = null;
-      }
-    },
-    setProfile: (state, action) => {
-      state.profile = action.payload;
+    logout: state => {
+      state.user = null;
+      state.error = null;
     },
   },
   extraReducers: builder => {
     builder
       .addMatcher(isPending(...authThunks), state => {
         state.loading = true;
+        state.error = null;
       })
-      .addMatcher(isFulfilled(...authThunks), state => {
+      .addMatcher(isFulfilled(...authThunks), (state, action) => {
         state.loading = false;
+        state.error = null;
+        if (action.type === loginUser.fulfilled.type)
+          state.user = action.payload;
       })
-      .addMatcher(isRejected(...authThunks), state => {
+      .addMatcher(isRejected(...authThunks), (state, action) => {
         state.loading = false;
+        state.error = action.payload ?? action.error.message;
       });
   },
 });
 
-export const { setUser, setProfile } = authSlice.actions;
+export const { logout } = authSlice.actions;
 export default authSlice.reducer;

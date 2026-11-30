@@ -1,22 +1,43 @@
-import { View, Text, StyleSheet } from 'react-native';
-import React from 'react';
+import { View, Text, StyleSheet, Alert } from 'react-native';
+import React, { useCallback } from 'react';
 import CustomTextInput from '../../../components/CustomTextInput';
 import CustomButton from '../../../components/CustomButton';
 import { Formik } from 'formik';
 import { loginSchema } from '../schemas/loginSchema';
+import useAuth from '../hooks/useAuth';
+import { useNavigation } from '@react-navigation/native';
 
 export default function LoginForm() {
+  const navigation = useNavigation();
+  const { login, loading } = useAuth();
   const initialValues = {
     email: '',
     password: '',
   };
+
+  const handleLogin = useCallback(
+    async values => {
+      try {
+        await login(values);
+        navigation.replace('home');
+      } catch (error) {
+        Alert.alert(
+          'خطأ',
+          typeof error === 'string'
+            ? error
+            : error?.message || 'حدث خطأ أثناء تسجيل الدخول',
+        );
+      }
+    },
+    [login, navigation],
+  );
 
   return (
     <View style={styles.container}>
       <Formik
         initialValues={initialValues}
         validationSchema={loginSchema}
-        onSubmit={() => {}}
+        onSubmit={handleLogin}
       >
         {({
           values,
@@ -28,6 +49,7 @@ export default function LoginForm() {
         }) => (
           <>
             <CustomTextInput
+              keyboardType="email-address"
               value={values.email}
               onBlur={handleBlur('email')}
               onChangeText={handleChange('email')}
@@ -43,7 +65,7 @@ export default function LoginForm() {
               error={touched.password ? errors.password : undefined}
             />
             <CustomButton
-              text={'تسجيل الدخول'}
+              text={loading ? 'جاري تسجيل الدخول...' : 'تسجيل الدخول'}
               style={styles.btn}
               onPress={handleSubmit}
             />

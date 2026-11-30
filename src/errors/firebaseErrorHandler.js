@@ -26,7 +26,7 @@ const DEFAULT_MESSAGE = 'حدث خطأ غير متوقع، حاول مرة أخ�
 export function firebaseErrorHandler(error) {
   const code = error?.code;
   if (!code) {
-    return DEFAULT_MESSAGE;
+    return error?.message || DEFAULT_MESSAGE;
   }
   return AUTH_ERRORS[code] || FIRESTORE_ERRORS[code] || DEFAULT_MESSAGE;
 }

@@ -1,22 +1,25 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
-import { signIn, signUp } from '../../../services/authService';
+import { signIn, signUp } from '../services/authService';
 import { firebaseErrorHandler } from '../../../errors/firebaseErrorHandler';
-import { createUserDoc } from '../../../services/userService';
+import { createUserDoc, getUserDoc } from '../services/userService';
 
 export const loginUser = createAsyncThunk(
   'auth/login',
-  async ({ email, password }, { rejectWithValues }) => {
+  async ({ email, password }, { rejectWithValue }) => {
     try {
-      await signIn(email, password);
+      const user = await signIn(email, password);
+      const userData = await getUserDoc(user.uid);
+      if (!userData) return rejectWithValue('هذا المستخدم غير موجود');
+      return userData;
     } catch (error) {
-      return rejectWithValues(firebaseErrorHandler(error));
+      return rejectWithValue(firebaseErrorHandler(error));
     }
   },
 );
 
 export const registerUser = createAsyncThunk(
   'auth/register',
-  async ({ name, email, password }, { rejectWithValues }) => {
+  async ({ name, email, password }, { rejectWithValue }) => {
     try {
       const user = await signUp(email, password);
       await createUserDoc(user.uid, {
@@ -24,8 +27,9 @@ export const registerUser = createAsyncThunk(
         email: email.trim(),
         role: 'user',
       });
-    } catch {
-      return rejectWithValues(firebaseErrorHandler(error));
+      return user;
+    } catch (error) {
+      return rejectWithValue(firebaseErrorHandler(error));
     }
   },
 );

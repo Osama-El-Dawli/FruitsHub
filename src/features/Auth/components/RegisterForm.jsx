@@ -1,22 +1,39 @@
-import { View, StyleSheet } from 'react-native';
-import React from 'react';
+import { View, StyleSheet, Alert } from 'react-native';
+import React, { useCallback } from 'react';
 import CustomTextInput from '../../../components/CustomTextInput';
 import CustomButton from '../../../components/CustomButton';
 import { Formik } from 'formik';
 import { registerSchema } from '../schemas/registerSchema';
+import { useNavigation } from '@react-navigation/native';
+import useAuth from '../hooks/useAuth';
 
 export default function RegisterForm() {
+  const { register, loading } = useAuth();
+  const navigation = useNavigation();
   const initialValues = {
     name: '',
     email: '',
     password: '',
   };
+  const handleRegister = useCallback(
+    async values => {
+      try {
+        await register(values);
+        Alert.alert('نجاح', 'تم إنشاء الحساب بنجاح، سجل دخولك الآن.');
+
+        navigation.goBack();
+      } catch (error) {
+        Alert.alert('خطأ', error.message || 'حدث خطأ أثناء إنشاء الحساب');
+      }
+    },
+    [register, navigation],
+  );
   return (
     <View style={styles.container}>
       <Formik
         initialValues={initialValues}
         validationSchema={registerSchema}
-        onSubmit={() => {}}
+        onSubmit={handleRegister}
       >
         {({
           values,
@@ -35,6 +52,7 @@ export default function RegisterForm() {
               error={touched.name ? errors.name : undefined}
             />
             <CustomTextInput
+              keyboardType="email-address"
               value={values.email}
               onBlur={handleBlur('email')}
               onChangeText={handleChange('email')}
@@ -50,7 +68,7 @@ export default function RegisterForm() {
               error={touched.password ? errors.password : undefined}
             />
             <CustomButton
-              text={'إنشاء حساب'}
+              text={loading ? 'جاري انشاء الحساب...' : 'إنشاء حساب'}
               style={styles.btn}
               onPress={handleSubmit}
             />
