@@ -5,17 +5,36 @@ import {
   Pressable,
   KeyboardAvoidingView,
   ScrollView,
+  Alert,
+  ActivityIndicator,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Google from '../../assets/svgs/google_icon.svg';
-import React from 'react';
+import React, { useCallback } from 'react';
 import CustomHeader from '../../components/CustomHeader';
 import LoginForm from './components/LoginForm';
 import { useNavigation } from '@react-navigation/native';
 import { CairoSemiBold } from '../../utils/fonts';
+import useAuth from './hooks/useAuth';
 
 export default function LoginScreen() {
   const navigation = useNavigation();
+  const { loading, googleLogin } = useAuth();
+
+  const handleGoogleLogin = useCallback(async () => {
+    try {
+      await googleLogin();
+      navigation.replace('home');
+    } catch (error) {
+      Alert.alert(
+        'خطأ',
+        typeof error === 'string'
+          ? error
+          : error?.message || 'حدث خطأ أثناء تسجيل الدخول',
+      );
+    }
+  }, [googleLogin]);
+
   return (
     <SafeAreaView style={styles.container}>
       <CustomHeader title={'تسجيل الدخول'} />
@@ -43,9 +62,16 @@ export default function LoginScreen() {
             <Text style={styles.or}>أو</Text>
             <View style={styles.line} />
           </View>
-          <Pressable onPress={() => {}} style={styles.googleContainer}>
+          <Pressable onPress={handleGoogleLogin} style={styles.googleContainer}>
             <Google />
-            <Text style={styles.googleText}>تسجيل بواسطة جوجل</Text>
+            {loading ? (
+              <ActivityIndicator
+                color="#1B5E37"
+                style={{ marginHorizontal: 'auto' }}
+              />
+            ) : (
+              <Text style={styles.googleText}>تسجيل بواسطة جوجل</Text>
+            )}
           </Pressable>
         </ScrollView>
       </KeyboardAvoidingView>

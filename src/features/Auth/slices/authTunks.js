@@ -1,5 +1,5 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
-import { signIn, signUp } from '../services/authService';
+import { signIn, signInWithGoogle, signUp } from '../services/authService';
 import { firebaseErrorHandler } from '../../../errors/firebaseErrorHandler';
 import { createUserDoc, getUserDoc } from '../services/userService';
 
@@ -13,6 +13,29 @@ export const loginUser = createAsyncThunk(
       return userData;
     } catch (error) {
       return rejectWithValue(firebaseErrorHandler(error));
+    }
+  },
+);
+
+export const googleLoginUser = createAsyncThunk(
+  'auth/googleLogin',
+  async (_, { rejectWithValue }) => {
+    try {
+      const user = await signInWithGoogle();
+      if (!user)
+        return rejectWithValue('حدث خطأ أثناء تسجيل الدخول باستخدام جوجل');
+      let userData = await getUserDoc(user.uid);
+      if (!userData) {
+        await createUserDoc(user.uid, {
+          name: user.displayName,
+          email: user.email,
+          role: 'user',
+        });
+        userData = await getUserDoc(user.uid);
+      }
+      return userData;
+    } catch (error) {
+      return rejectWithValue(error);
     }
   },
 );
@@ -34,4 +57,4 @@ export const registerUser = createAsyncThunk(
   },
 );
 
-export const authThunks = [loginUser, registerUser];
+export const authThunks = [loginUser, registerUser, googleLoginUser];

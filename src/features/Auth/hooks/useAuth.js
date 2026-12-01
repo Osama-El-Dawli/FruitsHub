@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { registerUser, loginUser } from '../slices/authTunks';
+import { registerUser, loginUser, googleLoginUser } from '../slices/authTunks';
 
 export default function useAuth() {
   const dispatch = useDispatch();
@@ -20,5 +20,9 @@ export default function useAuth() {
     [dispatch],
   );
 
-  return { user, loading, error, login, register };
+  const googleLogin = useCallback(async () => {
+    return await dispatch(googleLoginUser()).unwrap();
+  }, [dispatch]);
+
+  return { user, loading, error, login, register, googleLogin };
 }

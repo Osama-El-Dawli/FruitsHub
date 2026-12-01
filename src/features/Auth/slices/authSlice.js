@@ -4,7 +4,7 @@ import {
   isPending,
   isRejected,
 } from '@reduxjs/toolkit';
-import { authThunks, loginUser } from './authTunks';
+import { authThunks, googleLoginUser, loginUser } from './authTunks';
 
 const initialState = {
   user: null,
@@ -30,7 +30,11 @@ export const authSlice = createSlice({
       .addMatcher(isFulfilled(...authThunks), (state, action) => {
         state.loading = false;
         state.error = null;
-        if (action.type === loginUser.fulfilled.type)
+        if (
+          (action.type === loginUser.fulfilled.type ||
+            action.type === googleLoginUser.fulfilled.type) &&
+          action.payload
+        )
           state.user = action.payload;
       })
       .addMatcher(isRejected(...authThunks), (state, action) => {
