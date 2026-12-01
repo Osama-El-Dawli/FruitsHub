@@ -16,6 +16,7 @@ import LoginForm from './components/LoginForm';
 import { useNavigation } from '@react-navigation/native';
 import { CairoSemiBold } from '../../utils/fonts';
 import useAuth from './hooks/useAuth';
+import CustomLoadingModal from '../../components/CustomLoadingModal';
 
 export default function LoginScreen() {
   const navigation = useNavigation();
@@ -23,8 +24,8 @@ export default function LoginScreen() {
 
   const handleGoogleLogin = useCallback(async () => {
     try {
-      await googleLogin();
-      navigation.replace('home');
+      const userData = await googleLogin();
+      if (userData) navigation.replace('home');
     } catch (error) {
       Alert.alert(
         'خطأ',
@@ -64,15 +65,9 @@ export default function LoginScreen() {
           </View>
           <Pressable onPress={handleGoogleLogin} style={styles.googleContainer}>
             <Google />
-            {loading ? (
-              <ActivityIndicator
-                color="#1B5E37"
-                style={{ marginHorizontal: 'auto' }}
-              />
-            ) : (
-              <Text style={styles.googleText}>تسجيل بواسطة جوجل</Text>
-            )}
+            <Text style={styles.googleText}>تسجيل بواسطة جوجل</Text>
           </Pressable>
+          <CustomLoadingModal visible={loading} />
         </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>

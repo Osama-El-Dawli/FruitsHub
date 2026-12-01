@@ -9,7 +9,7 @@ import { useNavigation } from '@react-navigation/native';
 
 export default function LoginForm() {
   const navigation = useNavigation();
-  const { login, loading } = useAuth();
+  const { login } = useAuth();
   const initialValues = {
     email: '',
     password: '',
@@ -65,7 +65,7 @@ export default function LoginForm() {
               error={touched.password ? errors.password : undefined}
             />
             <CustomButton
-              text={loading ? 'جاري تسجيل الدخول...' : 'تسجيل الدخول'}
+              text={'تسجيل الدخول'}
               style={styles.btn}
               onPress={handleSubmit}
             />

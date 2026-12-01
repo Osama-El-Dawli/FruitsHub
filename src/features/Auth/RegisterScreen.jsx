@@ -11,9 +11,12 @@ import React from 'react';
 import CustomHeader from '../../components/CustomHeader';
 import RegisterForm from './components/RegisterForm';
 import { useNavigation } from '@react-navigation/native';
+import CustomLoadingModal from '../../components/CustomLoadingModal';
+import useAuth from './hooks/useAuth';
 
 export default function RegisterScreen() {
   const navigation = useNavigation();
+  const { loading } = useAuth();
   return (
     <SafeAreaView style={styles.container}>
       <CustomHeader title={'إنشاء حساب'} showBack />
@@ -33,6 +36,7 @@ export default function RegisterScreen() {
               </Text>
             </Pressable>
           </View>
+          <CustomLoadingModal visible={loading}/>
         </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>

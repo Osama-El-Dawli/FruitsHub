@@ -8,7 +8,7 @@ import { useNavigation } from '@react-navigation/native';
 import useAuth from '../hooks/useAuth';
 
 export default function RegisterForm() {
-  const { register, loading } = useAuth();
+  const { register } = useAuth();
   const navigation = useNavigation();
   const initialValues = {
     name: '',
@@ -68,7 +68,7 @@ export default function RegisterForm() {
               error={touched.password ? errors.password : undefined}
             />
             <CustomButton
-              text={loading ? 'جاري انشاء الحساب...' : 'إنشاء حساب'}
+              text={'إنشاء حساب'}
               style={styles.btn}
               onPress={handleSubmit}
             />
