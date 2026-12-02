@@ -14,8 +14,7 @@ export default function BestSeller() {
 
 const styles = StyleSheet.create({
   container: {
-    marginHorizontal: 16,
-    marginVertical: 12,
+    marginVertical: 16,
   },
   header: {
     alignItems: 'center',

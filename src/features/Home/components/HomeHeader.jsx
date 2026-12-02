@@ -23,7 +23,7 @@ export default function HomeHeader() {
 const styles = StyleSheet.create({
   header: {
     marginTop: 8,
-    margin: 16,
+    marginVertical: 16,
     flexDirection: 'row',
     alignItems: 'center',
   },

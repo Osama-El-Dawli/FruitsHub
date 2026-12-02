@@ -20,7 +20,6 @@ export default function FeatureItem() {
 const styles = StyleSheet.create({
   featureItem: {
     marginVertical: 16,
-    marginHorizontal: 16,
     height: 160,
     backgroundColor: '#fff',
     overflow: 'hidden',
