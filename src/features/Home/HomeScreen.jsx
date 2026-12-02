@@ -3,12 +3,24 @@ import React from 'react';
 import HomeHeader from './components/HomeHeader';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import SearchBar from './components/SearchBar';
+import FeatureItemsSlider from './components/FeatureItemsSlider';
+import BestSeller from './components/BestSeller';
+import FruitItem from '../../components/FruiteItem';
+import BestSellerList from './components/BestSellerList';
 
 export default function HomeScreen() {
   return (
-    <SafeAreaView>
-      <HomeHeader />
-      <SearchBar />
+    <SafeAreaView style={{ flex: 1 }}>
+      <BestSellerList
+        ListHeaderComponent={
+          <>
+            <HomeHeader />
+            <SearchBar />
+            <FeatureItemsSlider />
+            <BestSeller />
+          </>
+        }
+      />
     </SafeAreaView>
   );
 }
