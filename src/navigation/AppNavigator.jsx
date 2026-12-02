@@ -12,11 +12,12 @@ export function AppNavigator() {
       }}
       initialRouteName="splash"
     >
-      {stackScreens.map(({ screenName, component }) => (
+      {stackScreens.map(({ screenName, component, getComponent }) => (
         <Stack.Screen
           key={screenName}
           name={screenName}
           component={component}
+          getComponent={getComponent}
         />
       ))}
     </Stack.Navigator>
