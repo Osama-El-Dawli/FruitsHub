@@ -16,7 +16,10 @@ import LoginForm from './components/LoginForm';
 import { useNavigation } from '@react-navigation/native';
 import { CairoSemiBold } from '../../utils/fonts';
 import useAuth from './hooks/useAuth';
+import Toast from 'react-native-simple-toast';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import CustomLoadingModal from '../../components/CustomLoadingModal';
+import { IS_LOGGED_IN_KEY } from '../../utils/consts';
 
 export default function LoginScreen() {
   const navigation = useNavigation();
@@ -25,10 +28,12 @@ export default function LoginScreen() {
   const handleGoogleLogin = useCallback(async () => {
     try {
       const userData = await googleLogin();
-      if (userData) navigation.replace('home');
+      if (userData) {
+        await AsyncStorage.setItem(IS_LOGGED_IN_KEY, 'true');
+        navigation.replace('main');
+      }
     } catch (error) {
-      Alert.alert(
-        'خطأ',
+      Toast.show(
         typeof error === 'string'
           ? error
           : error?.message || 'حدث خطأ أثناء تسجيل الدخول',

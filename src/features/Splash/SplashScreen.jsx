@@ -5,7 +5,7 @@ import SplashTop from '../../assets/svgs/splash_top.svg';
 import SplashBottom from '../../assets/svgs/splash_bottom.svg';
 import { useNavigation } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { ON_BOARDING_KEY } from '../../utils/consts';
+import { IS_LOGGED_IN_KEY, ON_BOARDING_KEY } from '../../utils/consts';
 
 export default function SplashScreen() {
   const navigation = useNavigation();
@@ -14,7 +14,13 @@ export default function SplashScreen() {
     const timer = setTimeout(async () => {
       const visited = await AsyncStorage.getItem(ON_BOARDING_KEY);
       if (visited) {
-        navigation.replace('login');
+        const isLoggedIn = await AsyncStorage.getItem(IS_LOGGED_IN_KEY);
+        if (isLoggedIn === 'true') {
+          navigation.replace('main');
+          return;
+        } else {
+          navigation.replace('login');
+        }
       } else {
         navigation.replace('onboarding');
       }

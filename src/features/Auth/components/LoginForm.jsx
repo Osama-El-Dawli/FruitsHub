@@ -1,4 +1,4 @@
-import { View, Text, StyleSheet, Alert } from 'react-native';
+import { View, Text, StyleSheet, Alert, ToastAndroid } from 'react-native';
 import React, { useCallback } from 'react';
 import CustomTextInput from '../../../components/CustomTextInput';
 import CustomButton from '../../../components/CustomButton';
@@ -6,6 +6,9 @@ import { Formik } from 'formik';
 import { loginSchema } from '../schemas/loginSchema';
 import useAuth from '../hooks/useAuth';
 import { useNavigation } from '@react-navigation/native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { IS_LOGGED_IN_KEY } from '../../../utils/consts';
+import Toast from 'react-native-simple-toast';
 
 export default function LoginForm() {
   const navigation = useNavigation();
@@ -19,13 +22,14 @@ export default function LoginForm() {
     async values => {
       try {
         await login(values);
-        navigation.replace('home');
+        await AsyncStorage.setItem(IS_LOGGED_IN_KEY, 'true');
+        navigation.replace('main');
       } catch (error) {
-        Alert.alert(
-          'خطأ',
+        Toast.show(
           typeof error === 'string'
             ? error
             : error?.message || 'حدث خطأ أثناء تسجيل الدخول',
+          Toast.LONG,
         );
       }
     },

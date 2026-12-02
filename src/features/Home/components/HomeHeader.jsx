@@ -1,0 +1,54 @@
+import { Image, StyleSheet, Text, View } from 'react-native';
+import NotificationIcon from '../../../assets/svgs/notification.svg';
+import { CairoBold, CairoRegular } from '../../../utils/fonts';
+
+export default function HomeHeader() {
+  return (
+    <View style={styles.header}>
+      <Image
+        style={styles.image}
+        source={require('../../../assets/images/profile_image.png')}
+      />
+      <View style={styles.info}>
+        <Text style={styles.greeting}>صباح الخير !..</Text>
+        <Text style={styles.name}>Osama</Text>
+      </View>
+      <View style={styles.notification}>
+        <NotificationIcon />
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  header: {
+    marginTop: 8,
+    margin: 16,
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  image: {
+    width: 44,
+    height: 44,
+    marginEnd: 12,
+  },
+  info: {
+    gap: 4,
+    marginEnd: 'auto',
+  },
+  greeting: {
+    fontSize: 16,
+    fontFamily: CairoRegular,
+    color: '#949D9E',
+  },
+  name: {
+    fontSize: 16,
+    color: '#0C0D0D',
+    fontFamily: CairoBold,
+  },
+  notification: {
+    borderRadius: 50,
+    padding: 6,
+    backgroundColor: '#EEF8ED',
+  },
+});
