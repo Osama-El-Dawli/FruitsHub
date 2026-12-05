@@ -1,11 +1,15 @@
-import { View, Text, StyleSheet, Image, Pressable } from 'react-native';
+import { View, StyleSheet, Image, Pressable } from 'react-native';
 import React from 'react';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import Ellipse from '../../assets/svgs/productEllipse.svg';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import ProductDetailsInfo from './components/ProductDetailsInfo';
 import CustomButton from '../../components/CustomButton';
+import Animated, {
+  FadeInDown,
+  FadeInRight,
+  FadeInUp,
+} from 'react-native-reanimated';
 
 export default function ProductDetails() {
   const route = useRoute();
@@ -13,10 +17,14 @@ export default function ProductDetails() {
   const nav = useNavigation();
   return (
     <View style={styles.container}>
-      <Ellipse style={styles.ellipse} />
-      <View style={{ alignItems: 'center' }}>
-        <Image style={styles.image} source={{ uri: product.images[0] }} />
-      </View>
+      <Animated.View entering={FadeInUp.springify().delay(200).duration(600)}>
+        <Ellipse style={styles.ellipse} />
+      </Animated.View>
+      <Animated.View entering={FadeInRight.springify().duration(600)}>
+        <View style={{ alignItems: 'center' }}>
+          <Image style={styles.image} source={{ uri: product.images[0] }} />
+        </View>
+      </Animated.View>
       <Pressable
         hitSlop={8}
         style={styles.icon}
@@ -26,8 +34,13 @@ export default function ProductDetails() {
       >
         <Icon name={'arrow-back-ios-new'} size={24} />
       </Pressable>
-      <ProductDetailsInfo item={product} />
-      <CustomButton text={'أضف إلى السلة'} style={styles.btn} />
+      <Animated.View
+        style={{ flex: 1 }}
+        entering={FadeInDown.springify().duration(600)}
+      >
+        <ProductDetailsInfo item={product} />
+        <CustomButton text={'أضف إلى السلة'} style={styles.btn} />
+      </Animated.View>
     </View>
   );
 }

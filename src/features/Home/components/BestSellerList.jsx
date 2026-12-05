@@ -8,38 +8,43 @@ import {
 import { FlashList } from '@shopify/flash-list';
 import ProductItem from '../../../components/ProductItem';
 import { useDispatch, useSelector } from 'react-redux';
-import { useCallback, useEffect, useMemo } from 'react';
-import { getProducts } from '../redux/productsThunk';
+import { useCallback, useMemo } from 'react';
 import { CairoRegular } from '../../../utils/fonts';
 import { PRIMARY } from '../../../utils/colors';
 import { useNavigation } from '@react-navigation/native';
+import Animated, { FadeInDown } from 'react-native-reanimated';
+import { getProducts } from '../redux/productsThunk';
 
 export default function BestSellerList({ style, ListHeaderComponent }) {
   const { products, loading, error } = useSelector(state => state.products);
   const dispatch = useDispatch();
   const nav = useNavigation();
-
   const fetchProducts = useCallback(() => {
     dispatch(getProducts());
   }, [dispatch]);
 
-  useEffect(() => {
-    fetchProducts();
-  }, [fetchProducts]);
-
   const renderItem = useCallback(
     ({ item, index }) => (
-      <Pressable
-        onPress={() => {
-          nav.navigate('productDetails', { product: item });
-        }}
+      <Animated.View
+        entering={FadeInDown.springify()
+          .delay(index * 100)
+          .duration(800)}
       >
-        <View
-          style={[styles.cell, index % 2 === 0 ? styles.first : styles.second]}
+        <Pressable
+          onPress={() => {
+            nav.navigate('productDetails', { product: item });
+          }}
         >
-          <ProductItem item={item} />
-        </View>
-      </Pressable>
+          <View
+            style={[
+              styles.cell,
+              index % 2 === 0 ? styles.first : styles.second,
+            ]}
+          >
+            <ProductItem item={item} />
+          </View>
+        </Pressable>
+      </Animated.View>
     ),
     [],
   );
