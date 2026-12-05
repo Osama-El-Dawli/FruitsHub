@@ -1,38 +1,98 @@
-import { View, StyleSheet } from 'react-native';
+import {
+  View,
+  StyleSheet,
+  ActivityIndicator,
+  Text,
+  Pressable,
+} from 'react-native';
 import { FlashList } from '@shopify/flash-list';
-import FruitItem from '../../../components/FruiteItem';
-
-const DATA = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18];
+import ProductItem from '../../../components/ProductItem';
+import { useDispatch, useSelector } from 'react-redux';
+import { useCallback, useEffect, useMemo } from 'react';
+import { getProducts } from '../redux/productsThunk';
+import { CairoRegular } from '../../../utils/fonts';
+import { PRIMARY } from '../../../utils/colors';
 
 export default function BestSellerList({ ListHeaderComponent }) {
+  const { products, loading, error } = useSelector(state => state.products);
+  const dispatch = useDispatch();
+
+  const fetchProducts = useCallback(() => {
+    dispatch(getProducts());
+  }, [dispatch]);
+
+  useEffect(() => {
+    fetchProducts();
+  }, [fetchProducts]);
+
+  const renderItem = useCallback(
+    ({ item, index }) => (
+      <View
+        style={[styles.cell, index % 2 === 0 ? styles.first : styles.second]}
+      >
+        <ProductItem item={item} />
+      </View>
+    ),
+    [],
+  );
+
+  const renderEmpty = useMemo(() => {
+    if (loading) {
+      return (
+        <View style={styles.centeredView}>
+          <ActivityIndicator size="large" />
+        </View>
+      );
+    }
+    if (error) {
+      return (
+        <View style={styles.centeredView}>
+          <Text style={styles.error}>{String(error)}</Text>
+          <Pressable onPress={fetchProducts}>
+            <Text style={styles.retry}>Retry</Text>
+          </Pressable>
+        </View>
+      );
+    }
+    return null;
+  }, [loading, error, fetchProducts]);
+
   return (
     <FlashList
       ListHeaderComponent={ListHeaderComponent}
-      data={DATA}
+      ListEmptyComponent={renderEmpty}
+      data={products}
       style={{ marginHorizontal: 16 }}
       numColumns={2}
       showsVerticalScrollIndicator={false}
-      keyExtractor={item => String(item)}
-      renderItem={({ index }) => (
-        <View
-          style={[styles.cell, index % 2 === 0 ? styles.first : styles.second]}
-        >
-          <FruitItem />
-        </View>
-      )}
+      keyExtractor={(item, index) => String(item?.id ?? index)}
+      renderItem={renderItem}
     />
   );
 }
 
 const styles = StyleSheet.create({
-  cell: {
-    flex: 1,
-    marginBottom: 16,
+  cell: { flex: 1, marginBottom: 16 },
+  first: { marginEnd: 8 },
+  second: { marginStart: 8 },
+  centeredView: {
+    height: '100%',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
-  first: {
-    marginEnd: 8,
+  error: {
+    color: 'red',
+    fontSize: 16,
+    fontFamily: CairoRegular,
   },
-  second: {
-    marginStart: 8,
+  retry: {
+    backgroundColor: PRIMARY,
+    paddingVertical: 8,
+    paddingHorizontal: 12,
+    borderRadius: 8,
+    marginTop: 10,
+    color: '#fff',
+    fontSize: 16,
+    fontFamily: CairoRegular,
   },
 });

@@ -6,18 +6,29 @@ import SplashBottom from '../../assets/svgs/splash_bottom.svg';
 import { useNavigation } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { IS_LOGGED_IN_KEY, ON_BOARDING_KEY } from '../../utils/consts';
+import { getAuth } from '@react-native-firebase/auth';
+import { getUserDoc } from '../Auth/services/userService';
+import { useDispatch } from 'react-redux';
+import { setUser } from '../Auth/slices/authSlice';
 
 export default function SplashScreen() {
   const navigation = useNavigation();
+  const dispatch = useDispatch();
 
   useEffect(() => {
     const timer = setTimeout(async () => {
       const visited = await AsyncStorage.getItem(ON_BOARDING_KEY);
       if (visited) {
         const isLoggedIn = await AsyncStorage.getItem(IS_LOGGED_IN_KEY);
-        if (isLoggedIn === 'true') {
-          navigation.replace('main');
-          return;
+        const firebaseUser = getAuth().currentUser;
+
+        if (isLoggedIn === 'true' && firebaseUser) {
+          const userData = await getUserDoc(firebaseUser.uid);
+          if (userData) {
+            dispatch(setUser(userData));
+            navigation.replace('main');
+            return;
+          }
         } else {
           navigation.replace('login');
         }

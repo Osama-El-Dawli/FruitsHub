@@ -1,8 +1,12 @@
 import { Image, StyleSheet, Text, View } from 'react-native';
 import NotificationIcon from '../../../assets/svgs/notification.svg';
 import { CairoBold, CairoRegular } from '../../../utils/fonts';
+import { useSelector } from 'react-redux';
 
 export default function HomeHeader() {
+  const user = useSelector(state => state.auth.user);
+  console.log('HOME USER:', JSON.stringify(user));
+
   return (
     <View style={styles.header}>
       <Image
@@ -11,7 +15,7 @@ export default function HomeHeader() {
       />
       <View style={styles.info}>
         <Text style={styles.greeting}>صباح الخير !..</Text>
-        <Text style={styles.name}>Osama</Text>
+        <Text style={styles.name}>{user?.name || 'User'}</Text>
       </View>
       <View style={styles.notification}>
         <NotificationIcon />

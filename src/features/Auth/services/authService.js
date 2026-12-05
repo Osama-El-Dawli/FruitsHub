@@ -49,7 +49,6 @@ export async function signInWithGoogle() {
   const response = await GoogleSignin.signIn();
 
   if (!isSuccessResponse(response)) {
-    // throw new Error('Google Sign-In was canceled');
     return null;
   }
 

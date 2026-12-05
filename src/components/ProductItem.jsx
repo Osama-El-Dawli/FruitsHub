@@ -4,20 +4,24 @@ import { CairoBold, CairoSemiBold } from '../utils/fonts';
 import { PRIMARY } from '../utils/colors';
 import React from 'react';
 
-function FruiteItem() {
+function ProductItem({ item }) {
   return (
     <View style={styles.container}>
       <Icon style={styles.icon} name={'favorite-border'} size={24} />
 
       <Image
         style={styles.image}
-        source={require('../assets/images/watermelon_test.png')}
+        source={{
+          uri: item?.images[0],
+        }}
       />
 
       <View style={styles.info}>
-        <View>
-          <Text style={styles.name}>بطيخ</Text>
-          <Text style={styles.amount}>20جنية / الكيلو</Text>
+        <View style={{ flex: 1 }}>
+          <Text numberOfLines={1} style={styles.name}>
+            {item?.title}
+          </Text>
+          <Text style={styles.amount}>{item?.price} جنية</Text>
         </View>
         <Icon style={styles.add} name={'add'} size={18} />
       </View>
@@ -25,7 +29,7 @@ function FruiteItem() {
   );
 }
 
-export default React.memo(FruiteItem);
+export default React.memo(ProductItem);
 
 const styles = StyleSheet.create({
   container: {
@@ -42,6 +46,8 @@ const styles = StyleSheet.create({
     zIndex: 1,
   },
   image: {
+    width: '100%',
+    flex: 1,
     alignSelf: 'center',
     resizeMode: 'contain',
     marginBottom: 'auto',
