@@ -5,7 +5,6 @@ import { useSelector } from 'react-redux';
 
 export default function HomeHeader() {
   const user = useSelector(state => state.auth.user);
-  console.log('HOME USER:', JSON.stringify(user));
 
   return (
     <View style={styles.header}>

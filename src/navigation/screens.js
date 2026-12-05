@@ -4,7 +4,8 @@ export const stackScreens = [
   { screenName: 'splash', component: SplashScreen },
   {
     screenName: 'onboarding',
-    getComponent: () => require('../features/Onboarding/OnboardingScreen').default,
+    getComponent: () =>
+      require('../features/Onboarding/OnboardingScreen').default,
   },
   {
     screenName: 'login',
@@ -18,4 +19,12 @@ export const stackScreens = [
     screenName: 'main',
     getComponent: () => require('./MainTabs').default,
   },
+  {
+    screenName: 'productDetails',
+    getComponent: () => require('../features/Home/ProductDetails').default,
+  },
+  {
+    screenName: 'bestSeller',
+    getComponent: () => require('../features/Home/BestSellerScreen').default,
+  }
 ];

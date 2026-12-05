@@ -13,7 +13,7 @@ import { getProducts } from '../redux/productsThunk';
 import { CairoRegular } from '../../../utils/fonts';
 import { PRIMARY } from '../../../utils/colors';
 
-export default function BestSellerList({ ListHeaderComponent }) {
+export default function BestSellerList({ style, ListHeaderComponent }) {
   const { products, loading, error } = useSelector(state => state.products);
   const dispatch = useDispatch();
 
@@ -62,7 +62,7 @@ export default function BestSellerList({ ListHeaderComponent }) {
       ListHeaderComponent={ListHeaderComponent}
       ListEmptyComponent={renderEmpty}
       data={products}
-      style={{ marginHorizontal: 16 }}
+      style={[{ marginHorizontal: 16 }, style]}
       numColumns={2}
       showsVerticalScrollIndicator={false}
       keyExtractor={(item, index) => String(item?.id ?? index)}

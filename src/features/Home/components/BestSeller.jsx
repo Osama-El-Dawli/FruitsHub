@@ -1,12 +1,21 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { CairoBold, CairoRegular } from '../../../utils/fonts';
+import { useNavigation } from '@react-navigation/native';
 
 export default function BestSeller() {
+  const nav = useNavigation();
   return (
     <View style={styles.container}>
       <View style={styles.header}>
         <Text style={styles.title}>الأكثر مبيعًا</Text>
-        <Text style={styles.more}>المزيد</Text>
+        <Pressable
+          hitSlop={8}
+          onPress={() => {
+            nav.navigate('bestSeller');
+          }}
+        >
+          <Text style={styles.more}>المزيد</Text>
+        </Pressable>
       </View>
     </View>
   );

@@ -3,10 +3,10 @@ import Icon from 'react-native-vector-icons/MaterialIcons';
 import React from 'react';
 import { useNavigation } from '@react-navigation/native';
 
-export default function CustomHeader({ title, showBack }) {
+export default function CustomHeader({ title, showBack, style }) {
   const navigation = useNavigation();
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, style]}>
       {showBack ? (
         <Pressable onPress={() => navigation.goBack()}>
           <Icon style={styles.icon} name={'arrow-back-ios-new'} size={24} />

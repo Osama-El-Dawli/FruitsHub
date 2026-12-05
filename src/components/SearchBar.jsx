@@ -1,7 +1,7 @@
 import { StyleSheet, TextInput } from 'react-native';
 import { View } from 'react-native';
-import SearchIcon from '../../../assets/svgs/search_icon.svg';
-import { CairoRegular } from '../../../utils/fonts';
+import SearchIcon from '../assets/svgs/search_icon.svg';
+import { CairoRegular } from '../utils/fonts';
 
 export default function SearchBar() {
   return (
