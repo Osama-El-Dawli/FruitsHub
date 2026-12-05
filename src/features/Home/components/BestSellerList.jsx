@@ -12,10 +12,12 @@ import { useCallback, useEffect, useMemo } from 'react';
 import { getProducts } from '../redux/productsThunk';
 import { CairoRegular } from '../../../utils/fonts';
 import { PRIMARY } from '../../../utils/colors';
+import { useNavigation } from '@react-navigation/native';
 
 export default function BestSellerList({ style, ListHeaderComponent }) {
   const { products, loading, error } = useSelector(state => state.products);
   const dispatch = useDispatch();
+  const nav = useNavigation();
 
   const fetchProducts = useCallback(() => {
     dispatch(getProducts());
@@ -27,11 +29,17 @@ export default function BestSellerList({ style, ListHeaderComponent }) {
 
   const renderItem = useCallback(
     ({ item, index }) => (
-      <View
-        style={[styles.cell, index % 2 === 0 ? styles.first : styles.second]}
+      <Pressable
+        onPress={() => {
+          nav.navigate('productDetails', { product: item });
+        }}
       >
-        <ProductItem item={item} />
-      </View>
+        <View
+          style={[styles.cell, index % 2 === 0 ? styles.first : styles.second]}
+        >
+          <ProductItem item={item} />
+        </View>
+      </Pressable>
     ),
     [],
   );

@@ -1,7 +1,7 @@
 import { View, Text, Image, StyleSheet } from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import { CairoBold, CairoSemiBold } from '../utils/fonts';
-import { PRIMARY } from '../utils/colors';
+import { PRIMARY, SECONDARY } from '../utils/colors';
 import React from 'react';
 
 function ProductItem({ item }) {
@@ -67,7 +67,7 @@ const styles = StyleSheet.create({
   amount: {
     fontFamily: CairoSemiBold,
     fontSize: 14,
-    color: '#F8C76D',
+    color: SECONDARY,
   },
   add: {
     color: '#fff',
