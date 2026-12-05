@@ -1,19 +1,30 @@
-import { View, Text, Image, StyleSheet } from 'react-native';
+import { View, Text, Image, StyleSheet, Pressable } from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
+import { useDispatch, useSelector } from 'react-redux';
 import { CairoBold, CairoSemiBold } from '../utils/fonts';
 import { PRIMARY, SECONDARY } from '../utils/colors';
-import React from 'react';
+import React, { useCallback, useState } from 'react';
+import Toast from 'react-native-simple-toast';
+import { addToCart } from '../features/cart/redux/cartSlice';
 
 function ProductItem({ item }) {
+  const dispatch = useDispatch();
+  const inCart = useSelector(state =>
+    state.cart.items.some(i => i.id === item.id),
+  );
+
+  const onAdd = useCallback(() => {
+    dispatch(addToCart(item));
+    Toast.show('تمت إضافة المنتج إلى السلة');
+  }, [dispatch, item]);
+
   return (
     <View style={styles.container}>
       <Icon style={styles.icon} name={'favorite-border'} size={24} />
 
       <Image
         style={styles.image}
-        source={{
-          uri: item?.images[0],
-        }}
+        source={{ uri: item?.thumbnail ?? item?.images?.[0] }}
       />
 
       <View style={styles.info}>
@@ -23,7 +34,13 @@ function ProductItem({ item }) {
           </Text>
           <Text style={styles.amount}>{item?.price} جنية</Text>
         </View>
-        <Icon style={styles.add} name={'add'} size={18} />
+        <Pressable disabled={inCart} hitSlop={8} onPress={onAdd}>
+          <Icon
+            style={[styles.add, inCart && { backgroundColor: '#55a2754c' }]}
+            name={'add'}
+            size={18}
+          />
+        </Pressable>
       </View>
     </View>
   );

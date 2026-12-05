@@ -1,10 +1,69 @@
-import { View, Text } from 'react-native'
-import React from 'react'
+import { View, Text, StyleSheet, Pressable } from 'react-native';
+import React from 'react';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import CustomHeader from '../../components/CustomHeader';
+import { PRIMARY } from '../../utils/colors';
+import { CairoMedium, CairoRegular } from '../../utils/fonts';
+import { FlashList } from '@shopify/flash-list';
+import CartItem from './components/CartItem';
+import CustomButton from '../../components/CustomButton';
+import Animated, { FadeInDown } from 'react-native-reanimated';
+import { useSelector } from 'react-redux';
+import { useNavigation } from '@react-navigation/native';
 
 export default function CartScreen() {
+  const cartItems = useSelector(state => state.cart.items);
+  const nav = useNavigation();
+
   return (
-    <View>
-      <Text>CartScreen</Text>
-    </View>
-  )
+    <SafeAreaView style={styles.container}>
+      <CustomHeader title={'السلة'} />
+      <View style={styles.topBanner}>
+        <Text style={styles.bannerText}>
+          لديك {cartItems.length} منتجات في سلة التسوق
+        </Text>
+      </View>
+      <FlashList
+        style={styles.list}
+        data={cartItems}
+        renderItem={({ item, index }) => (
+          <Animated.View
+            entering={FadeInDown.springify()
+              .delay(100 * index)
+              .duration(600)}
+          >
+            <Pressable
+              onPress={() => nav.navigate('productDetails', { product: item })}
+            >
+              <CartItem item={item} />
+            </Pressable>
+          </Animated.View>
+        )}
+      />
+      <CustomButton text={'الدفع'} style={styles.btn} />
+    </SafeAreaView>
+  );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+  },
+  topBanner: {
+    backgroundColor: '#EBF9F1',
+    alignItems: 'center',
+    padding: 10,
+    marginTop: 20,
+  },
+  bannerText: {
+    color: PRIMARY,
+    fontFamily: CairoRegular,
+    fontSize: 14,
+  },
+  list: {
+    marginTop: 24,
+  },
+  btn: {
+    margin: 16,
+  },
+});
