@@ -27,4 +27,9 @@ export const stackScreens = [
     screenName: 'bestSeller',
     getComponent: () => require('../features/Home/BestSellerScreen').default,
   },
+  {
+    screenName: 'favorite',
+    getComponent: () =>
+      require('../features/favorites/FavoritesScreen').default,
+  },
 ];

@@ -36,7 +36,7 @@ export const tabScreens = [
   {
     screenName: 'profile',
     component: ProfileScreen,
-    label: 'الملف الشخصي',
+    label: 'حسابي',
     icon: Profile,
     activeIcon: ProfileActive,
   },

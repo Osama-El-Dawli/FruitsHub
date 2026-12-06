@@ -6,21 +6,33 @@ import { PRIMARY, SECONDARY } from '../utils/colors';
 import React, { useCallback, useState } from 'react';
 import Toast from 'react-native-simple-toast';
 import { addToCart } from '../features/cart/redux/cartSlice';
+import { toggleFavorite } from '../features/favorites/redux/favoriteSlice';
 
 function ProductItem({ item }) {
   const dispatch = useDispatch();
   const inCart = useSelector(state =>
     state.cart.items.some(i => i.id === item.id),
   );
+  const isFavorite = useSelector(state => state.favorite.ids.includes(item.id));
 
   const onAdd = useCallback(() => {
     dispatch(addToCart(item));
     Toast.show('تمت إضافة المنتج إلى السلة');
   }, [dispatch, item]);
 
+  const onToggleFavorite = useCallback(() => {
+    dispatch(toggleFavorite(item.id));
+  }, [dispatch, item.id]);
+
   return (
     <View style={styles.container}>
-      <Icon style={styles.icon} name={'favorite-border'} size={24} />
+      <Pressable style={styles.fav} onPress={onToggleFavorite} hitSlop={8}>
+        <Icon
+          name={isFavorite ? 'favorite' : 'favorite-border'}
+          size={24}
+          color={isFavorite ? SECONDARY : PRIMARY}
+        />
+      </Pressable>
 
       <Image
         style={styles.image}
@@ -55,11 +67,10 @@ const styles = StyleSheet.create({
     borderRadius: 4,
     paddingTop: 16,
   },
-  icon: {
+  fav: {
     position: 'absolute',
     top: 8,
     start: 8,
-    color: '#292D32',
     zIndex: 1,
   },
   image: {
