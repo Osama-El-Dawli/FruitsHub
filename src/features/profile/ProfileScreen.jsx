@@ -4,11 +4,11 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import CustomHeader from '../../components/CustomHeader';
 import ProfileHeader from './components/ProfileHeader';
 import GeneralList from './components/GeneralList';
-import LogoutBtn from './components/LogoutBtn'
+import LogoutBtn from './components/LogoutBtn';
 
 export default function ProfileScreen() {
   return (
-    <SafeAreaView style={{flex: 1}}>
+    <SafeAreaView style={{ flex: 1 }}>
       <CustomHeader title={'حسابي'} />
       <View style={styles.container}>
         <ProfileHeader />
