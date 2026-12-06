@@ -32,4 +32,8 @@ export const stackScreens = [
     getComponent: () =>
       require('../features/favorites/FavoritesScreen').default,
   },
+  {
+    screenName: 'chat',
+    getComponent: () => require('../features/chat/ChatScreen').default,
+  },
 ];

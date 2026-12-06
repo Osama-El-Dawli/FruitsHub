@@ -27,7 +27,13 @@ export default function GeneralList() {
           nav.navigate('cart');
         }}
       />
-      <ProfileItem ItemIcon={Chat} title={'المحادثة'} />
+      <ProfileItem
+        onPress={() => {
+          nav.navigate('chat');
+        }}
+        ItemIcon={Chat}
+        title={'المحادثة'}
+      />
     </View>
   );
 }
