@@ -1,7 +1,14 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
-import { signIn, signInWithGoogle, signUp } from '../services/authService';
+import {
+  logOut,
+  signIn,
+  signInWithGoogle,
+  signUp,
+} from '../services/authService';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { firebaseErrorHandler } from '../../../errors/firebaseErrorHandler';
 import { createUserDoc, getUserDoc } from '../services/userService';
+import { IS_LOGGED_IN_KEY } from '../../../utils/consts';
 
 export const loginUser = createAsyncThunk(
   'auth/login',
@@ -57,4 +64,21 @@ export const registerUser = createAsyncThunk(
   },
 );
 
-export const authThunks = [loginUser, registerUser, googleLoginUser];
+export const logoutUser = createAsyncThunk(
+  'auth/logout',
+  async (_, { rejectWithValue }) => {
+    try {
+      await logOut();
+      await AsyncStorage.removeItem(IS_LOGGED_IN_KEY);
+    } catch (error) {
+      return rejectWithValue(firebaseErrorHandler(error));
+    }
+  },
+);
+
+export const authThunks = [
+  loginUser,
+  registerUser,
+  googleLoginUser,
+  logoutUser,
+];

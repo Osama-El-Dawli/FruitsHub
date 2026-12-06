@@ -31,8 +31,13 @@ export async function signIn(email, password) {
   return credential.user;
 }
 
-export function logOut() {
-  return signOut(auth);
+export async function logOut() {
+  try {
+    await GoogleSignin.signOut();
+  } catch (error) {
+    console.error(error);
+  }
+  await signOut(auth);
 }
 
 export function getCurrentUser() {

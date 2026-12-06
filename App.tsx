@@ -14,6 +14,7 @@ import { Provider } from 'react-redux';
 import store, { persistor } from './src/store/store';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { PersistGate } from 'redux-persist/es/integration/react';
+import { navigationRef } from './src/navigation/navigationRef';
 
 function App() {
   const isDarkMode = useColorScheme() === 'dark';
@@ -36,7 +37,10 @@ function App() {
 
 function AppContent() {
   return (
-    <NavigationContainer onReady={() => RNBootSplash.hide({ fade: true })}>
+    <NavigationContainer
+      ref={navigationRef}
+      onReady={() => RNBootSplash.hide({ fade: true })}
+    >
       <AppNavigator />
     </NavigationContainer>
   );

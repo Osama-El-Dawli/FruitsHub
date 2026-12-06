@@ -4,7 +4,12 @@ import {
   isPending,
   isRejected,
 } from '@reduxjs/toolkit';
-import { authThunks, googleLoginUser, loginUser } from './authTunks';
+import {
+  authThunks,
+  googleLoginUser,
+  loginUser,
+  logoutUser,
+} from './authTunks';
 
 const initialState = {
   user: null,
@@ -16,16 +21,16 @@ export const authSlice = createSlice({
   name: 'auth',
   initialState,
   reducers: {
-    logout: state => {
-      state.user = null;
-      state.error = null;
-    },
     setUser: (state, action) => {
       state.user = action.payload;
     },
   },
   extraReducers: builder => {
     builder
+      .addCase(logoutUser.fulfilled, state => {
+        state.user = null;
+        state.error = null;
+      })
       .addMatcher(isPending(...authThunks), state => {
         state.loading = true;
         state.error = null;
@@ -47,5 +52,5 @@ export const authSlice = createSlice({
   },
 });
 
-export const { logout, setUser } = authSlice.actions;
+export const { setUser } = authSlice.actions;
 export default authSlice.reducer;
