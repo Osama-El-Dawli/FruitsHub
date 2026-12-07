@@ -1,13 +1,10 @@
 import HomeScreen from '../features/Home/HomeScreen';
 import Home from '../assets/svgs/home.svg';
 import HomeActive from '../assets/svgs/home_active.svg';
-import ProductsScreen from '../features/products/ProductsScreen';
 import Products from '../assets/svgs/products.svg';
 import ProductsActive from '../assets/svgs/products_active.svg';
-import CartScreen from '../features/cart/CartScreen';
 import Cart from '../assets/svgs/cart.svg';
 import CartActive from '../assets/svgs/cart_active.svg';
-import ProfileScreen from '../features/profile/ProfileScreen';
 import Profile from '../assets/svgs/user.svg';
 import ProfileActive from '../assets/svgs/user_active.svg';
 
@@ -21,21 +18,21 @@ export const tabScreens = [
   },
   {
     screenName: 'products',
-    component: ProductsScreen,
+    getComponent: () => require('../features/products/ProductsScreen').default,
     label: 'المنتجات',
     icon: Products,
     activeIcon: ProductsActive,
   },
   {
     screenName: 'cart',
-    component: CartScreen,
+    getComponent: () => require('../features/cart/CartScreen').default,
     label: 'السلة',
     icon: Cart,
     activeIcon: CartActive,
   },
   {
     screenName: 'profile',
-    component: ProfileScreen,
+    getComponent: () => require('../features/profile/ProfileScreen').default,
     label: 'حسابي',
     icon: Profile,
     activeIcon: ProfileActive,

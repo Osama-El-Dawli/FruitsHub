@@ -18,6 +18,7 @@ export default function MainTabs() {
         ({
           screenName,
           component,
+          getComponent,
           label,
           icon: Icon,
           activeIcon: ActiveIcon,
@@ -26,6 +27,7 @@ export default function MainTabs() {
             key={screenName}
             name={screenName}
             component={component}
+            getComponent={getComponent}
             options={{
               tabBarLabel: label,
               tabBarIcon: ({ focused, size }) =>

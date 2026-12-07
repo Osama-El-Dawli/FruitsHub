@@ -29,7 +29,7 @@ export default function LoginScreen() {
     try {
       const userData = await googleLogin();
       if (userData) {
-        await AsyncStorage.setItem(IS_LOGGED_IN_KEY, 'true');
+        AsyncStorage.setItem(IS_LOGGED_IN_KEY, 'true');
         navigation.replace('main');
       }
     } catch (error) {
@@ -39,47 +39,55 @@ export default function LoginScreen() {
           : error?.message || 'حدث خطأ أثناء تسجيل الدخول',
       );
     }
-  }, [googleLogin]);
+  }, [googleLogin, navigation]);
 
   return (
-    <SafeAreaView style={styles.container}>
-      <CustomHeader title={'تسجيل الدخول'} />
-      <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
-        <ScrollView
-          style={{ flexGrow: 1 }}
-          showsVerticalScrollIndicator={false}
-          keyboardShouldPersistTaps="handled"
-        >
-          <LoginForm />
-          <View style={styles.haveAccount}>
-            <Text style={styles.text}>لا تمتلك حساب؟</Text>
+    <View style={styles.root}>
+      <SafeAreaView style={styles.container}>
+        <CustomHeader title={'تسجيل الدخول'} />
+        <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
+          <ScrollView
+            style={{ flexGrow: 1 }}
+            showsVerticalScrollIndicator={false}
+            keyboardShouldPersistTaps="handled"
+          >
+            <LoginForm />
+            <View style={styles.haveAccount}>
+              <Text style={styles.text}>لا تمتلك حساب؟</Text>
+              <Pressable
+                hitSlop={8}
+                onPress={() => navigation.navigate('register')}
+              >
+                <Text style={[styles.text, { color: '#1B5E37' }]}>
+                  {' '}
+                  قم بإنشاء حساب
+                </Text>
+              </Pressable>
+            </View>
+            <View style={styles.orWrapper}>
+              <View style={styles.line} />
+              <Text style={styles.or}>أو</Text>
+              <View style={styles.line} />
+            </View>
             <Pressable
-              hitSlop={8}
-              onPress={() => navigation.navigate('register')}
+              onPress={handleGoogleLogin}
+              style={styles.googleContainer}
             >
-              <Text style={[styles.text, { color: '#1B5E37' }]}>
-                {' '}
-                قم بإنشاء حساب
-              </Text>
+              <Google />
+              <Text style={styles.googleText}>تسجيل بواسطة جوجل</Text>
             </Pressable>
-          </View>
-          <View style={styles.orWrapper}>
-            <View style={styles.line} />
-            <Text style={styles.or}>أو</Text>
-            <View style={styles.line} />
-          </View>
-          <Pressable onPress={handleGoogleLogin} style={styles.googleContainer}>
-            <Google />
-            <Text style={styles.googleText}>تسجيل بواسطة جوجل</Text>
-          </Pressable>
-          <CustomLoadingModal visible={loading} />
-        </ScrollView>
-      </KeyboardAvoidingView>
-    </SafeAreaView>
+          </ScrollView>
+        </KeyboardAvoidingView>
+      </SafeAreaView>
+      <CustomLoadingModal visible={loading} />
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
+  root: {
+    flex: 1,
+  },
   container: {
     flex: 1,
     backgroundColor: '#fff',
@@ -113,7 +121,7 @@ const styles = StyleSheet.create({
     borderColor: '#DDDFDF',
     borderRadius: 16,
     padding: 16,
-    marginTop: 16,
+    marginVertical: 16,
   },
   googleText: {
     fontSize: 16,

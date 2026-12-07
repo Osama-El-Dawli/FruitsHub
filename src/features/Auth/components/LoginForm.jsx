@@ -22,7 +22,7 @@ export default function LoginForm() {
     async values => {
       try {
         await login(values);
-        await AsyncStorage.setItem(IS_LOGGED_IN_KEY, 'true');
+        AsyncStorage.setItem(IS_LOGGED_IN_KEY, 'true');
         navigation.replace('main');
       } catch (error) {
         Toast.show(

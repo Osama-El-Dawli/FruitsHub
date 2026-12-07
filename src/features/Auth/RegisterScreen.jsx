@@ -18,32 +18,37 @@ export default function RegisterScreen() {
   const navigation = useNavigation();
   const { loading } = useAuth();
   return (
-    <SafeAreaView style={styles.container}>
-      <CustomHeader title={'إنشاء حساب'} showBack />
-      <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
-        <ScrollView
-          style={{ flexGrow: 1 }}
-          showsVerticalScrollIndicator={false}
-          keyboardShouldPersistTaps="handled"
-        >
-          <RegisterForm />
-          <View style={styles.haveAccount}>
-            <Text style={styles.text}>تمتلك حساب بالفعل؟</Text>
-            <Pressable hitSlop={8} onPress={() => navigation.goBack()}>
-              <Text style={[styles.text, { color: '#1B5E37' }]}>
-                {' '}
-                تسجيل الدخول
-              </Text>
-            </Pressable>
-          </View>
-          <CustomLoadingModal visible={loading}/>
-        </ScrollView>
-      </KeyboardAvoidingView>
-    </SafeAreaView>
+    <View style={styles.root}>
+      <SafeAreaView style={styles.container}>
+        <CustomHeader title={'إنشاء حساب'} showBack />
+        <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
+          <ScrollView
+            style={{ flexGrow: 1 }}
+            showsVerticalScrollIndicator={false}
+            keyboardShouldPersistTaps="handled"
+          >
+            <RegisterForm />
+            <View style={styles.haveAccount}>
+              <Text style={styles.text}>تمتلك حساب بالفعل؟</Text>
+              <Pressable hitSlop={8} onPress={() => navigation.goBack()}>
+                <Text style={[styles.text, { color: '#1B5E37' }]}>
+                  {' '}
+                  تسجيل الدخول
+                </Text>
+              </Pressable>
+            </View>
+          </ScrollView>
+        </KeyboardAvoidingView>
+      </SafeAreaView>
+      <CustomLoadingModal visible={loading} />
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
+  root: {
+    flex: 1,
+  },
   container: {
     flex: 1,
     paddingHorizontal: 16,
