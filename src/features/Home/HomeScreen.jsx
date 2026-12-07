@@ -11,14 +11,14 @@ import { getProducts } from './redux/productsThunk';
 
 export default function HomeScreen() {
   const dispatch = useDispatch();
-  const fetchProducts = useCallback(() => {
-    dispatch(getProducts());
-  }, [dispatch]);
 
   useEffect(() => {
-    fetchProducts();
-  }, [fetchProducts]);
-  
+    const task = requestIdleCallback(() => {
+      dispatch(getProducts());
+    });
+    return () => cancelIdleCallback(task);
+  }, [dispatch]);
+
   return (
     <SafeAreaView style={{ flex: 1 }}>
       <BestSellerList

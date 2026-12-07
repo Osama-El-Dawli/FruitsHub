@@ -26,9 +26,13 @@ export default function BestSellerList({ style, ListHeaderComponent }) {
   const renderItem = useCallback(
     ({ item, index }) => (
       <Animated.View
-        entering={FadeInDown.springify()
-          .delay(index * 100)
-          .duration(800)}
+        entering={
+          index <= 8
+            ? FadeInDown.springify()
+                .delay(index * 100)
+                .duration(800)
+            : undefined
+        }
       >
         <Pressable
           onPress={() => {

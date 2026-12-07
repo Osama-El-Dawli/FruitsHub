@@ -5,7 +5,7 @@ import { CairoBold, CairoRegular, CairoSemiBold } from '../../../utils/fonts';
 import { PRIMARY, SECONDARY } from '../../../utils/colors';
 import CustomQuantity from '../../../components/CustomQuantity';
 import { useDispatch, useSelector } from 'react-redux';
-import { decreaseQuantity, increaseQuantity } from '../../cart/redux/cartSlice';
+import { addToCart, decreaseQuantity, increaseQuantity } from '../../cart/redux/cartSlice';
 
 export default function ProductDetailsInfo({ item }) {
   const dispatch = useDispatch();
