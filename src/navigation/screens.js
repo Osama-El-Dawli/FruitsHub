@@ -41,4 +41,8 @@ export const stackScreens = [
     getComponent: () =>
       require('../features/notifications/NotificationScreen').default,
   },
+  {
+    screenName: 'map',
+    getComponent: () => require('../features/map/MapScreen').default,
+  },
 ];

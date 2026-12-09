@@ -60,7 +60,8 @@ export default function CartScreen() {
           cartItems.length === 0 && { backgroundColor: '#55a2754c' },
         ]}
         onPress={() => {
-          dispatch(resetCart());
+          nav.navigate('map');
+          // dispatch(resetCart());
         }}
       />
     </SafeAreaView>
