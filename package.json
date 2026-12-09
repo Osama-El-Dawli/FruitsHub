@@ -28,6 +28,7 @@
     "react-native": "0.88.1",
     "react-native-bootsplash": "^7.4.0",
     "react-native-gesture-handler": "^3.5.1",
+    "react-native-maps": "^1.29.11",
     "react-native-reanimated": "^4.8.0",
     "react-native-reanimated-carousel": "^5.2.2",
     "react-native-safe-area-context": "^5.11.1",

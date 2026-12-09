@@ -1,4 +1,4 @@
-import { View, StyleSheet, Image, Pressable } from 'react-native';
+import { View, StyleSheet, Image, Pressable, ScrollView } from 'react-native';
 import React from 'react';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import Ellipse from '../../assets/svgs/productEllipse.svg';
@@ -44,7 +44,14 @@ export default function ProductDetails() {
         style={{ flex: 1 }}
         entering={FadeInDown.springify().duration(600)}
       >
-        <ProductDetailsInfo item={product} />
+        <ScrollView
+          style={{ flex: 1 }}
+          contentContainerStyle={{ paddingBottom: 16 }}
+          showsVerticalScrollIndicator={false}
+        >
+          <ProductDetailsInfo item={product} />
+        </ScrollView>
+
         <CustomButton
           disabled={inCart}
           text={'أضف إلى السلة'}
@@ -85,8 +92,8 @@ const styles = StyleSheet.create({
     ],
   },
   btn: {
-    marginTop: 'auto',
     marginHorizontal: 20,
+    marginTop: 12,
     marginBottom: 20,
   },
 });

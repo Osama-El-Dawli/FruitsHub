@@ -5,7 +5,12 @@ import { CairoBold, CairoRegular, CairoSemiBold } from '../../../utils/fonts';
 import { PRIMARY, SECONDARY } from '../../../utils/colors';
 import CustomQuantity from '../../../components/CustomQuantity';
 import { useDispatch, useSelector } from 'react-redux';
-import { addToCart, decreaseQuantity, increaseQuantity } from '../../cart/redux/cartSlice';
+import {
+  addToCart,
+  decreaseQuantity,
+  increaseQuantity,
+} from '../../cart/redux/cartSlice';
+import ReviewItem from './ReviewItem'
 
 export default function ProductDetailsInfo({ item }) {
   const dispatch = useDispatch();
@@ -41,6 +46,20 @@ export default function ProductDetailsInfo({ item }) {
         <Text style={styles.rating}>{item.rating}</Text>
       </View>
       <Text style={styles.description}>{item.description}</Text>
+
+      {item.reviews?.length > 0 && (
+        <View style={styles.reviews}>
+          <Text style={styles.sectionTitle}>
+            التقييمات ({item.reviews.length})
+          </Text>
+          {item.reviews.map((review, index) => (
+            <ReviewItem
+              key={`${review.reviewerEmail}-${index}`}
+              review={review}
+            />
+          ))}
+        </View>
+      )}
     </View>
   );
 }
@@ -78,5 +97,14 @@ const styles = StyleSheet.create({
     color: '#979899',
     paddingHorizontal: 20,
     paddingTop: 8,
+  },
+  reviews: {
+    paddingHorizontal: 20,
+    paddingTop: 20,
+    gap: 12,
+  },
+  sectionTitle: {
+    fontFamily: CairoBold,
+    fontSize: 16,
   },
 });
