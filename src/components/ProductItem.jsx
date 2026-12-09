@@ -4,7 +4,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { CairoBold, CairoSemiBold } from '../utils/fonts';
 import { PRIMARY, SECONDARY } from '../utils/colors';
 import React, { useCallback, useState } from 'react';
-import Toast from 'react-native-simple-toast';
+import Toast from 'react-native-toast-message';
 import { addToCart } from '../features/cart/redux/cartSlice';
 import { toggleFavorite } from '../features/favorites/redux/favoriteSlice';
 
@@ -17,7 +17,7 @@ function ProductItem({ item }) {
 
   const onAdd = useCallback(() => {
     dispatch(addToCart(item));
-    Toast.show('تمت إضافة المنتج إلى السلة');
+    Toast.show({ type: 'success', text1: 'تمت إضافة المنتج إلى السلة' });
   }, [dispatch, item]);
 
   const onToggleFavorite = useCallback(() => {

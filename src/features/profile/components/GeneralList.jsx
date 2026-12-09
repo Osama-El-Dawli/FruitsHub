@@ -1,11 +1,11 @@
 import { View, Text, StyleSheet } from 'react-native';
 import React from 'react';
 import ProfileItem from './ProfileItem';
-import Profile from '../../../assets/svgs/profile.svg';
 import { CairoSemiBold } from '../../../utils/fonts';
 import Heart from '../../../assets/svgs/heart.svg';
 import Chat from '../../../assets/svgs/chat.svg';
 import Cart from '../../../assets/svgs/green_cart.svg';
+import Notification from '../../../assets/svgs/notification.svg';
 import { useNavigation } from '@react-navigation/native';
 
 export default function GeneralList() {
@@ -13,7 +13,11 @@ export default function GeneralList() {
   return (
     <View style={styles.container}>
       <Text style={styles.title}>عام</Text>
-      <ProfileItem ItemIcon={Profile} title={'الملف الشخصي'} />
+      <ProfileItem
+        ItemIcon={Notification}
+        title={'الإشعارات'}
+        onPress={() => nav.navigate('notifications')}
+      />
       <ProfileItem
         onPress={() => nav.navigate('favorite')}
         ItemIcon={Heart}

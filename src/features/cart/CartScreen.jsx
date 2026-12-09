@@ -3,7 +3,7 @@ import React from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import CustomHeader from '../../components/CustomHeader';
 import { PRIMARY } from '../../utils/colors';
-import { CairoMedium, CairoRegular } from '../../utils/fonts';
+import { CairoRegular } from '../../utils/fonts';
 import { FlashList } from '@shopify/flash-list';
 import CartItem from './components/CartItem';
 import CustomButton from '../../components/CustomButton';
@@ -25,26 +25,40 @@ export default function CartScreen() {
           لديك {cartItems.length} منتجات في سلة التسوق
         </Text>
       </View>
-      <FlashList
-        style={styles.list}
-        data={cartItems}
-        renderItem={({ item, index }) => (
-          <Animated.View
-            entering={FadeInDown.springify()
-              .delay(100 * index)
-              .duration(600)}
-          >
-            <Pressable
-              onPress={() => nav.navigate('productDetails', { product: item })}
+      (
+      {cartItems.length === 0 ? (
+        <View style={styles.empty}>
+          <Text style={styles.emptyText}>لا يوجد منتجات بالسلة</Text>
+        </View>
+      ) : (
+        <FlashList
+          style={styles.list}
+          data={cartItems}
+          renderItem={({ item, index }) => (
+            <Animated.View
+              entering={FadeInDown.springify()
+                .delay(100 * index)
+                .duration(600)}
             >
-              <CartItem item={item} />
-            </Pressable>
-          </Animated.View>
-        )}
-      />
+              <Pressable
+                onPress={() =>
+                  nav.navigate('productDetails', { product: item })
+                }
+              >
+                <CartItem item={item} />
+              </Pressable>
+            </Animated.View>
+          )}
+        />
+      )}
+      )
       <CustomButton
+        disabled={cartItems.length === 0}
         text={'الدفع'}
-        style={styles.btn}
+        style={[
+          styles.btn,
+          cartItems.length === 0 && { backgroundColor: '#55a2754c' },
+        ]}
         onPress={() => {
           dispatch(resetCart());
         }}
@@ -73,5 +87,14 @@ const styles = StyleSheet.create({
   },
   btn: {
     margin: 16,
+  },
+  empty: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  emptyText: {
+    fontFamily: CairoRegular,
+    fontSize: 16,
   },
 });

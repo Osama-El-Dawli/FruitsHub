@@ -3,9 +3,13 @@ import React from 'react';
 import { Pressable } from 'react-native';
 import { PRIMARY } from '../utils/colors';
 
-export default function CustomButton({ text, onPress, style }) {
+export default function CustomButton({ text, onPress, style, disabled }) {
   return (
-    <Pressable style={[style, styles.btn]} onPress={onPress}>
+    <Pressable
+      style={[styles.btn, style]}
+      disabled={disabled}
+      onPress={onPress}
+    >
       <Text style={styles.text}>{text}</Text>
     </Pressable>
   );

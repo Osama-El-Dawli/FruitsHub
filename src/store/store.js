@@ -15,6 +15,7 @@ import productsReducer from '../features/Home/redux/productSlice';
 import cartReducer from '../features/cart/redux/cartSlice';
 import favoriteReducer from '../features/favorites/redux/favoriteSlice';
 import chatReducer from '../features/chat/redux/chatSlice';
+import notificationReducer from '../features/notifications/redux/notificationSlice';
 
 const favoritePersistConfig = {
   key: 'favorite',
@@ -31,6 +32,7 @@ const rootReducer = combineReducers({
   cart: persistReducer(cartPersistConfig, cartReducer),
   favorite: persistReducer(favoritePersistConfig, favoriteReducer),
   chat: chatReducer,
+  notifications: notificationReducer,
 });
 
 export const store = configureStore({

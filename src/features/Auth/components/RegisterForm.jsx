@@ -6,7 +6,7 @@ import { Formik } from 'formik';
 import { registerSchema } from '../schemas/registerSchema';
 import { useNavigation } from '@react-navigation/native';
 import useAuth from '../hooks/useAuth';
-import Toast from 'react-native-simple-toast';
+import Toast from 'react-native-toast-message';
 
 export default function RegisterForm() {
   const { register } = useAuth();
@@ -20,11 +20,17 @@ export default function RegisterForm() {
     async values => {
       try {
         await register(values);
-        Toast.show('تم إنشاء الحساب بنجاح، سجل دخولك الآن.', Toast.LONG);
+        Toast.show({
+          type: 'success',
+          text1: 'تم إنشاء الحساب بنجاح، سجل دخولك الآن.',
+        });
 
         navigation.goBack();
       } catch (error) {
-        Toast.show(error.message || 'حدث خطأ أثناء إنشاء الحساب', Toast.LONG);
+        Toast.show({
+          type: 'error',
+          text1: error.message || 'حدث خطأ أثناء إنشاء الحساب',
+        });
       }
     },
     [register, navigation],

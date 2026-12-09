@@ -16,7 +16,7 @@ import LoginForm from './components/LoginForm';
 import { useNavigation } from '@react-navigation/native';
 import { CairoSemiBold } from '../../utils/fonts';
 import useAuth from './hooks/useAuth';
-import Toast from 'react-native-simple-toast';
+import Toast from 'react-native-toast-message';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import CustomLoadingModal from '../../components/CustomLoadingModal';
 import { IS_LOGGED_IN_KEY } from '../../utils/consts';
@@ -33,11 +33,12 @@ export default function LoginScreen() {
         navigation.replace('main');
       }
     } catch (error) {
-      Toast.show(
-        typeof error === 'string'
+      Toast.show({
+        type: 'error',
+        text1: typeof error === 'string'
           ? error
           : error?.message || 'حدث خطأ أثناء تسجيل الدخول',
-      );
+      });
     }
   }, [googleLogin, navigation]);
 

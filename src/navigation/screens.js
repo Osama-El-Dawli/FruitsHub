@@ -36,4 +36,9 @@ export const stackScreens = [
     screenName: 'chat',
     getComponent: () => require('../features/chat/ChatScreen').default,
   },
+  {
+    screenName: 'notifications',
+    getComponent: () =>
+      require('../features/notifications/NotificationScreen').default,
+  },
 ];

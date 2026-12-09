@@ -43,7 +43,7 @@ export default function SplashScreen() {
     <View style={styles.container}>
       <SplashTop style={styles.top} />
       <Logo />
-      <SplashBottom style={styles.bottom} />
+      <SplashBottom width={'100%'} style={styles.bottom} />
     </View>
   );
 }

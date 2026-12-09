@@ -1,24 +1,28 @@
-import { Image, StyleSheet, Text, View } from 'react-native';
+import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import NotificationIcon from '../../../assets/svgs/notification.svg';
 import { CairoBold, CairoRegular } from '../../../utils/fonts';
 import { useSelector } from 'react-redux';
+import { useNavigation } from '@react-navigation/native';
 
 export default function HomeHeader() {
   const user = useSelector(state => state.auth.user);
+  const nav = useNavigation();
 
   return (
     <View style={styles.header}>
-      <Image
-        style={styles.image}
-        source={require('../../../assets/images/profile_image.png')}
-      />
+      <Pressable onPress={() => nav.navigate('profile')}>
+        <Image
+          style={styles.image}
+          source={require('../../../assets/images/profile_image.png')}
+        />
+      </Pressable>
       <View style={styles.info}>
         <Text style={styles.greeting}>صباح الخير !..</Text>
         <Text style={styles.name}>{user?.name || 'User'}</Text>
       </View>
-      <View style={styles.notification}>
+      <Pressable onPress={()=> nav.navigate('notifications')} style={styles.notification}>
         <NotificationIcon />
-      </View>
+      </Pressable>
     </View>
   );
 }

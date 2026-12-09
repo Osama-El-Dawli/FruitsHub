@@ -10,15 +10,21 @@ import Animated, {
   FadeInRight,
   FadeInUp,
 } from 'react-native-reanimated';
+import { useDispatch, useSelector } from 'react-redux';
+import { addToCart } from '../cart/redux/cartSlice';
 
 export default function ProductDetails() {
   const route = useRoute();
   const { product } = route.params;
+  const dispatch = useDispatch();
+  const inCart = useSelector(state =>
+    state.cart.items.some(i => i.id === product.id),
+  );
   const nav = useNavigation();
   return (
     <View style={styles.container}>
       <Animated.View entering={FadeInUp.springify().delay(200).duration(600)}>
-        <Ellipse style={styles.ellipse} />
+        <Ellipse style={styles.ellipse} width={'100%'} />
       </Animated.View>
       <Animated.View entering={FadeInRight.springify().duration(600)}>
         <View style={{ alignItems: 'center' }}>
@@ -39,7 +45,12 @@ export default function ProductDetails() {
         entering={FadeInDown.springify().duration(600)}
       >
         <ProductDetailsInfo item={product} />
-        <CustomButton text={'أضف إلى السلة'} style={styles.btn} />
+        <CustomButton
+          disabled={inCart}
+          text={'أضف إلى السلة'}
+          onPress={() => dispatch(addToCart(product))}
+          style={[styles.btn, inCart && { backgroundColor: '#55a2754c' }]}
+        />
       </Animated.View>
     </View>
   );
