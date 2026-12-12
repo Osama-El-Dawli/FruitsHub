@@ -1,5 +1,11 @@
-import { View, Text, StyleSheet, Pressable } from 'react-native';
-import React, { useState } from 'react';
+import {
+  View,
+  Text,
+  StyleSheet,
+  Pressable,
+  ActivityIndicator,
+} from 'react-native';
+import React from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import CustomHeader from '../../components/CustomHeader';
@@ -10,9 +16,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import CustomButton from '../../components/CustomButton';
 import LocationPreview from './components/LocationPreview';
 import { resetCart } from '../cart/redux/cartSlice';
-import { fetchAddress } from './services/geocoding';
-import { getCurrentCoords } from './services/location';
-import { setDeliveryLocation } from './redux/locationSlice';
+import { SelectCurrentLocation } from './redux/locationThunk'; // عدّل المسار لو مختلف
 
 const options = [
   {
@@ -30,33 +34,19 @@ const options = [
 export default function LocationOptionsScreen() {
   const dispatch = useDispatch();
   const nav = useNavigation();
-  const { coords, address, mode } = useSelector(state => state.location);
-  const [locating, setLocating] = useState(false);
-  const [locError, setLocError] = useState(null);
+  const { coords, address, mode, loading, error } = useSelector(
+    state => state.location,
+  );
 
-  const selectCurrentLocation = async () => {
-    setLocating(true);
-    setLocError(null);
-    try {
-      const point = await getCurrentCoords();
-      let addr = null;
-      addr = await fetchAddress(point);
-      dispatch(
-        setDeliveryLocation({ coords: point, address: addr, mode: 'current' }),
-      );
-    } catch (error) {
-      setLocError(
-        error.message === 'PERMISSION_DENIED'
-          ? 'من فضلك فعّل صلاحية الموقع'
-          : 'تعذّر تحديد موقعك، تأكد من تشغيل الـ GPS',
-      );
-    } finally {
-      setLocError(null);
-    }
-  };
+  const errorMessage =
+    error === 'PERMISSION_DENIED'
+      ? 'من فضلك فعّل صلاحية الموقع'
+      : error
+      ? 'تعذّر تحديد موقعك، تأكد من تشغيل الـ GPS'
+      : null;
 
   const onOptionPress = opts => {
-    if (opts.mode === 'current') selectCurrentLocation();
+    if (opts.mode === 'current') dispatch(SelectCurrentLocation());
     else nav.navigate('map', { mode: opts.mode });
   };
 
@@ -68,6 +58,7 @@ export default function LocationOptionsScreen() {
         {options.map(opts => (
           <Pressable
             key={opts.mode}
+            disabled={loading}
             style={({ pressed }) => [styles.card, pressed && styles.pressed]}
             onPress={() => onOptionPress(opts)}
           >
@@ -81,8 +72,13 @@ export default function LocationOptionsScreen() {
               <Text style={styles.title}>{opts.title}</Text>
               <Text style={styles.subtitle}>{opts.subtitle}</Text>
             </View>
-            {coords && mode === opts.mode && (
-              <Icon name={'check'} style={styles.done} size={16} />
+            {opts.mode === 'current' && loading ? (
+              <ActivityIndicator color={PRIMARY} />
+            ) : (
+              coords &&
+              mode === opts.mode && (
+                <Icon name={'check'} style={styles.done} size={16} />
+              )
             )}
           </Pressable>
         ))}
@@ -99,7 +95,8 @@ export default function LocationOptionsScreen() {
             <LocationPreview coords={coords} address={address} />
           </Pressable>
         )}
-        {locError && <Text style={styles.errorText}>{locError}</Text>}
+
+        {errorMessage && <Text style={styles.errorText}>{errorMessage}</Text>}
       </View>
 
       <CustomButton
@@ -138,15 +135,6 @@ const styles = StyleSheet.create({
     color: '#444',
     marginTop: 4,
   },
-  infoCard: {
-    backgroundColor: '#fff',
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: '#d2d2d2',
-    padding: 16,
-  },
-  infoTitle: { fontFamily: CairoBold, fontSize: 15, color: PRIMARY },
-  infoText: { fontFamily: CairoRegular, fontSize: 13, marginTop: 4 },
   btn: { margin: 16 },
   done: {
     color: '#fff',
