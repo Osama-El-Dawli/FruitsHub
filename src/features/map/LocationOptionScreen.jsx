@@ -1,13 +1,18 @@
 import { View, Text, StyleSheet, Pressable } from 'react-native';
-import React from 'react';
+import React, { useState } from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import CustomHeader from '../../components/CustomHeader';
 import { PRIMARY, SECONDARY } from '../../utils/colors';
 import { CairoBold, CairoRegular } from '../../utils/fonts';
 import Icon from 'react-native-vector-icons/MaterialIcons';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import CustomButton from '../../components/CustomButton';
+import LocationPreview from './components/LocationPreview';
+import { resetCart } from '../cart/redux/cartSlice';
+import { fetchAddress } from './services/geocoding';
+import { getCurrentCoords } from './services/location';
+import { setDeliveryLocation } from './redux/locationSlice';
 
 const options = [
   {
@@ -23,8 +28,37 @@ const options = [
 ];
 
 export default function LocationOptionsScreen() {
+  const dispatch = useDispatch();
   const nav = useNavigation();
   const { coords, address, mode } = useSelector(state => state.location);
+  const [locating, setLocating] = useState(false);
+  const [locError, setLocError] = useState(null);
+
+  const selectCurrentLocation = async () => {
+    setLocating(true);
+    setLocError(null);
+    try {
+      const point = await getCurrentCoords();
+      let addr = null;
+      addr = await fetchAddress(point);
+      dispatch(
+        setDeliveryLocation({ coords: point, address: addr, mode: 'current' }),
+      );
+    } catch (error) {
+      setLocError(
+        error.message === 'PERMISSION_DENIED'
+          ? 'من فضلك فعّل صلاحية الموقع'
+          : 'تعذّر تحديد موقعك، تأكد من تشغيل الـ GPS',
+      );
+    } finally {
+      setLocError(null);
+    }
+  };
+
+  const onOptionPress = opts => {
+    if (opts.mode === 'current') selectCurrentLocation();
+    else nav.navigate('map', { mode: opts.mode });
+  };
 
   return (
     <SafeAreaView style={styles.container}>
@@ -35,7 +69,7 @@ export default function LocationOptionsScreen() {
           <Pressable
             key={opts.mode}
             style={({ pressed }) => [styles.card, pressed && styles.pressed]}
-            onPress={() => nav.navigate('map', { mode: opts.mode })}
+            onPress={() => onOptionPress(opts)}
           >
             <Icon
               style={styles.icon}
@@ -54,23 +88,18 @@ export default function LocationOptionsScreen() {
         ))}
 
         {coords && (
-          <View style={styles.infoCard}>
-            <Text style={styles.infoTitle}>الموقع المحدد</Text>
-            <Text style={styles.infoText}>
-              الشارع: {address?.street || '-'}
-            </Text>
-            <Text style={styles.infoText}>المدينة: {address?.city || '-'}</Text>
-            <Text style={styles.infoText}>
-              المحافظة: {address?.governorate || '-'}
-            </Text>
-            <Text style={styles.infoText}>
-              الدولة: {address?.country || '-'}
-            </Text>
-            <Text style={styles.infoText}>
-              الإحداثيات: {coords[1].toFixed(5)}, {coords[0].toFixed(5)}
-            </Text>
-          </View>
+          <Pressable
+            onPress={() => {
+              nav.navigate('map', {
+                mode: mode ?? 'pick',
+                initialCoords: coords,
+              });
+            }}
+          >
+            <LocationPreview coords={coords} address={address} />
+          </Pressable>
         )}
+        {locError && <Text style={styles.errorText}>{locError}</Text>}
       </View>
 
       <CustomButton
@@ -78,7 +107,8 @@ export default function LocationOptionsScreen() {
         text={'تأكيد الطلب'}
         style={[styles.btn, !coords && { backgroundColor: '#55a2754c' }]}
         onPress={() => {
-          console.log('confirm order', coords, address);
+          dispatch(resetCart());
+          nav.replace('orderSuccess');
         }}
       />
     </SafeAreaView>
@@ -124,4 +154,5 @@ const styles = StyleSheet.create({
     padding: 4,
     borderRadius: 100,
   },
+  errorText: { fontFamily: CairoRegular, fontSize: 13, color: '#C62828' },
 });

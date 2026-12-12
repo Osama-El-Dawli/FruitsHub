@@ -8,13 +8,11 @@ import { FlashList } from '@shopify/flash-list';
 import CartItem from './components/CartItem';
 import CustomButton from '../../components/CustomButton';
 import Animated, { FadeInDown } from 'react-native-reanimated';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
-import { resetCart } from './redux/cartSlice';
 
 export default function CartScreen() {
   const cartItems = useSelector(state => state.cart.items);
-  const dispatch = useDispatch();
   const nav = useNavigation();
 
   return (
@@ -59,7 +57,6 @@ export default function CartScreen() {
         ]}
         onPress={() => {
           nav.navigate('locationOptions');
-          // dispatch(resetCart());
         }}
       />
     </SafeAreaView>

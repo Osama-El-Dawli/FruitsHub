@@ -18,19 +18,7 @@ import { useNavigation, useRoute } from '@react-navigation/native';
 import CustomButton from '../../components/CustomButton';
 import { useDispatch } from 'react-redux';
 import { setDeliveryLocation } from './redux/locationSlice';
-
-const OSM_STYLE = {
-  version: 8,
-  sources: {
-    osm: {
-      type: 'raster',
-      tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],
-      tileSize: 256,
-      attribution: '© OpenStreetMap contributors',
-    },
-  },
-  layers: [{ id: 'osm', type: 'raster', source: 'osm' }],
-};
+import { MAP_STYLE } from '../../utils/consts';
 
 export default function MapScreen() {
   const nav = useNavigation();
@@ -76,7 +64,7 @@ export default function MapScreen() {
           }
         }}
         style={styles.map}
-        mapStyle={OSM_STYLE}
+        mapStyle={MAP_STYLE}
       >
         <Camera
           ref={cameraRef}

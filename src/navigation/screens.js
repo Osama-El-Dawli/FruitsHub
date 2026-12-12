@@ -49,4 +49,8 @@ export const stackScreens = [
     screenName: 'locationOptions',
     getComponent: () => require('../features/map/LocationOptionScreen').default,
   },
+  {
+    screenName: 'orderSuccess',
+    getComponent: () => require('../features/map/OrderSuccessScreen').default,
+  },
 ];
