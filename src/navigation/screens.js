@@ -45,4 +45,8 @@ export const stackScreens = [
     screenName: 'map',
     getComponent: () => require('../features/map/MapScreen').default,
   },
+  {
+    screenName: 'locationOptions',
+    getComponent: () => require('../features/map/LocationOptionScreen').default,
+  },
 ];

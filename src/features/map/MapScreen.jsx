@@ -1,20 +1,23 @@
-import React, { useEffect, useState, useCallback } from 'react';
+import React, { useCallback, useRef } from 'react';
 import {
   View,
   Text,
   StyleSheet,
-  PermissionsAndroid,
-  Platform,
   ActivityIndicator,
   Pressable,
 } from 'react-native';
-import Geolocation from '@react-native-community/geolocation';
 import {
   Map as MapLibreMap,
   Camera,
   Marker,
 } from '@maplibre/maplibre-react-native';
+import useMapLocation from './hook/useMapLocation';
+import Icon from 'react-native-vector-icons/MaterialIcons';
 import { CairoBold, CairoMedium } from '../../utils/fonts';
+import { useNavigation, useRoute } from '@react-navigation/native';
+import CustomButton from '../../components/CustomButton';
+import { useDispatch } from 'react-redux';
+import { setDeliveryLocation } from './redux/locationSlice';
 
 const OSM_STYLE = {
   version: 8,
@@ -29,64 +32,59 @@ const OSM_STYLE = {
   layers: [{ id: 'osm', type: 'raster', source: 'osm' }],
 };
 
-const CAIRO = [31.2357, 30.0444]; // [longitude, latitude]
-
-async function requestLocationPermission() {
-  if (Platform.OS === 'android') {
-    const result = await PermissionsAndroid.request(
-      PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION,
-    );
-    return result === PermissionsAndroid.RESULTS.GRANTED;
-  }
-  Geolocation.requestAuthorization();
-  return true;
-}
-
 export default function MapScreen() {
-  const [coords, setCoords] = useState(null);
-  const [loading, setLoading] = useState(null);
-  const [error, setError] = useState(true);
+  const nav = useNavigation();
+  const cameraRef = useRef();
+  const { params } = useRoute();
+  const mode = params.mode;
+  const dispatch = useDispatch();
 
-  const getLocation = useCallback(async () => {
-    setLoading(true);
-    setError(null);
-
-    const granted = await requestLocationPermission();
-    if (!granted) {
-      setError('من فضلك فعّل صلاحية الموقع');
-      setLoading(true);
-      return;
+  const onLocatePress = useCallback(async () => {
+    const point = await getLocation();
+    if (point) {
+      if (mode === 'pick') pickLocation(point);
+      cameraRef.current?.flyTo({ center: point, zoom: 15, duration: 800 });
     }
+  }, [getLocation, mode, pickLocation]);
 
-    Geolocation.getCurrentPosition(
-      position => {
-        const { longitude, latitude } = position.coords;
-        setCoords([longitude, latitude]);
-        setLoading(false);
-      },
-      err => {
-        setError('تعذّر تحديد موقعك، تأكد من تشغيل الـ GPS');
-        setLoading(false);
-      },
-      { enableHighAccuracy: false, timeout: 15000, maximumAge: 10000 },
-    );
-  }, []);
+  const {
+    markPos,
+    coords,
+    loading,
+    error,
+    address,
+    addressLoading,
+    getLocation,
+    pickLocation,
+  } = useMapLocation(mode);
 
-  useEffect(() => {
-    getLocation();
-  }, [getLocation]);
+  const onSave = useCallback(() => {
+    dispatch(setDeliveryLocation({ coords: markPos, address, mode }));
+    nav.goBack();
+  }, [nav, markPos, address, mode, dispatch]);
+
+  const CAIRO = [31.2357, 30.0444];
 
   const center = coords ?? CAIRO;
 
   return (
     <View style={styles.container}>
-      <MapLibreMap style={styles.map} mapStyle={OSM_STYLE}>
+      <MapLibreMap
+        onPress={e => {
+          if (mode === 'pick') {
+            pickLocation(e.nativeEvent.lngLat);
+          }
+        }}
+        style={styles.map}
+        mapStyle={OSM_STYLE}
+      >
         <Camera
+          ref={cameraRef}
           key={center.join(',')}
           initialViewState={{ center, zoom: coords ? 15 : 10 }}
         />
-        {coords && (
-          <Marker lngLat={coords}>
+        {markPos && (
+          <Marker lngLat={markPos}>
             <View style={styles.marker} />
           </Marker>
         )}
@@ -107,9 +105,53 @@ export default function MapScreen() {
         </View>
       )}
 
-      <Pressable style={styles.locateBtn} onPress={getLocation}>
-        <Text style={styles.locateText}>موقعي</Text>
+      <Pressable style={styles.locateBtn} onPress={onLocatePress}>
+        <Icon name={'my-location'} size={24} color={'#fff'} />
       </Pressable>
+      <View style={styles.sheet}>
+        <Text style={styles.sheetTitle}>الموقع المحدد</Text>
+
+        {markPos ? (
+          <>
+            {addressLoading ? (
+              <ActivityIndicator style={{ marginTop: 8 }} color="#1B5E37" />
+            ) : address ? (
+              <>
+                <Text style={styles.sheetText}>
+                  الشارع: {address.street || '-'}
+                </Text>
+                <Text style={styles.sheetText}>
+                  المنطقة: {address.city || '-'}
+                </Text>
+                <Text style={styles.sheetText}>
+                  المحافظة: {address.governorate || '-'}
+                </Text>
+                <Text style={styles.sheetText}>
+                  الدولة: {address.country || '-'}
+                </Text>
+              </>
+            ) : (
+              <Text style={styles.sheetText}>تعذّر جلب العنوان</Text>
+            )}
+            <Text style={styles.sheetText}>
+              الإحداثيات: {markPos[1].toFixed(5)}, {markPos[0].toFixed(5)}
+            </Text>
+          </>
+        ) : (
+          <Text style={styles.sheetText}>
+            {mode === 'pick'
+              ? 'اضغط على الخريطة لتحديد الموقع'
+              : 'جاري تحديد موقعك...'}
+          </Text>
+        )}
+
+        <CustomButton
+          disabled={!markPos}
+          style={[styles.saveBtn, !markPos && { opacity: 0.4 }]}
+          onPress={onSave}
+          text={'حفظ الموقع'}
+        />
+      </View>
     </View>
   );
 }
@@ -162,12 +204,36 @@ const styles = StyleSheet.create({
   },
   locateBtn: {
     position: 'absolute',
-    bottom: 24,
-    right: 16,
+    bottom: 280,
+    end: 16,
     backgroundColor: '#1B5E37',
-    paddingHorizontal: 16,
-    paddingVertical: 10,
+    padding: 12,
     borderRadius: 100,
   },
-  locateText: { color: '#fff', fontFamily: CairoMedium },
+  sheet: {
+    position: 'absolute',
+    bottom: 0,
+    left: 0,
+    right: 0,
+    backgroundColor: '#fff',
+    borderTopLeftRadius: 20,
+    borderTopRightRadius: 20,
+    padding: 20,
+    elevation: 8,
+  },
+  sheetTitle: {
+    alignSelf: 'center',
+    fontFamily: CairoBold,
+    fontSize: 16,
+    color: '#1B5E37',
+  },
+  sheetText: {
+    fontFamily: CairoMedium,
+    fontSize: 14,
+    color: '#444',
+    marginTop: 6,
+  },
+  saveBtn: {
+    marginTop: 16,
+  },
 });

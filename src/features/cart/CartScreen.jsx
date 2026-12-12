@@ -25,7 +25,6 @@ export default function CartScreen() {
           لديك {cartItems.length} منتجات في سلة التسوق
         </Text>
       </View>
-      (
       {cartItems.length === 0 ? (
         <View style={styles.empty}>
           <Text style={styles.emptyText}>لا يوجد منتجات بالسلة</Text>
@@ -51,7 +50,6 @@ export default function CartScreen() {
           )}
         />
       )}
-      )
       <CustomButton
         disabled={cartItems.length === 0}
         text={'الدفع'}
@@ -60,7 +58,7 @@ export default function CartScreen() {
           cartItems.length === 0 && { backgroundColor: '#55a2754c' },
         ]}
         onPress={() => {
-          nav.navigate('map');
+          nav.navigate('locationOptions');
           // dispatch(resetCart());
         }}
       />
