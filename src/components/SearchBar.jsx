@@ -1,13 +1,20 @@
-import { StyleSheet, TextInput } from 'react-native';
-import { View } from 'react-native';
+import { StyleSheet, TextInput, View } from 'react-native';
 import SearchIcon from '../assets/svgs/search_icon.svg';
 import { CairoRegular } from '../utils/fonts';
 
-export default function SearchBar() {
+export default function SearchBar({
+  style,
+  placeholder = 'ابحث عن.......',
+  ...inputProps
+}) {
   return (
-    <View style={styles.searchBar}>
+    <View style={[styles.searchBar, style]}>
       <SearchIcon style={styles.searchIcon} />
-      <TextInput style={styles.searchText} placeholder="ابحث عن......." />
+      <TextInput
+        style={styles.searchText}
+        placeholder={placeholder}
+        {...inputProps}
+      />
     </View>
   );
 }
