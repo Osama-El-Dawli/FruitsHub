@@ -23,6 +23,7 @@ import Toast, {
 import { PRIMARY } from './src/utils/colors';
 import { JSX } from 'react';
 import { CairoBold, CairoRegular } from './src/utils/fonts';
+import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
 
 function App() {
   const isDarkMode = useColorScheme() === 'dark';
@@ -67,10 +68,12 @@ function App() {
       <Provider store={store}>
         <PersistGate persistor={persistor}>
           <SafeAreaProvider>
-            <StatusBar
-              barStyle={isDarkMode ? 'light-content' : 'dark-content'}
-            />
-            <AppContent />
+            <BottomSheetModalProvider>
+              <StatusBar
+                barStyle={isDarkMode ? 'light-content' : 'dark-content'}
+              />
+              <AppContent />
+            </BottomSheetModalProvider>
           </SafeAreaProvider>
         </PersistGate>
       </Provider>

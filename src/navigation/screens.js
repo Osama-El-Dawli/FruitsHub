@@ -20,10 +20,6 @@ export const stackScreens = [
     getComponent: () => require('./MainTabs').default,
   },
   {
-    screenName: 'productDetails',
-    getComponent: () => require('../features/Home/ProductDetails').default,
-  },
-  {
     screenName: 'bestSeller',
     getComponent: () => require('../features/Home/BestSellerScreen').default,
   },

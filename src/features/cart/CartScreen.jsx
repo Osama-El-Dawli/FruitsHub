@@ -1,5 +1,5 @@
 import { View, Text, StyleSheet, Pressable } from 'react-native';
-import React from 'react';
+import React, { useCallback, useMemo, useRef, useState } from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import CustomHeader from '../../components/CustomHeader';
 import { PRIMARY } from '../../utils/colors';
@@ -10,10 +10,38 @@ import CustomButton from '../../components/CustomButton';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { useSelector } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
+import { BottomSheetModal, BottomSheetBackdrop } from '@gorhom/bottom-sheet';
+import ProductDetails from '../Home/ProductDetails';
 
 export default function CartScreen() {
   const cartItems = useSelector(state => state.cart.items);
   const nav = useNavigation();
+
+  const bottomSheetRef = useRef(null);
+  const snapPoints = useMemo(() => ['65%', '90%'], []);
+  const [selectedProduct, setSelectedProduct] = useState(null);
+
+  const openProductDetails = useCallback(product => {
+    setSelectedProduct(product);
+    bottomSheetRef.current?.present();
+  }, []);
+
+  const closeProductDetails = useCallback(() => {
+    bottomSheetRef.current?.dismiss();
+  }, []);
+
+  const renderBackdrop = useCallback(
+    props => (
+      <BottomSheetBackdrop
+        {...props}
+        style={styles.bottomSheetBackdrop}
+        appearsOnIndex={0}
+        disappearsOnIndex={-1}
+        pressBehavior="close"
+      />
+    ),
+    [],
+  );
 
   return (
     <SafeAreaView style={styles.container}>
@@ -31,17 +59,14 @@ export default function CartScreen() {
         <FlashList
           style={styles.list}
           data={cartItems}
+          keyExtractor={(item, index) => String(item?.id ?? index)}
           renderItem={({ item, index }) => (
             <Animated.View
               entering={FadeInDown.springify()
                 .delay(100 * index)
                 .duration(600)}
             >
-              <Pressable
-                onPress={() =>
-                  nav.navigate('productDetails', { product: item })
-                }
-              >
+              <Pressable onPress={() => openProductDetails(item)}>
                 <CartItem item={item} />
               </Pressable>
             </Animated.View>
@@ -59,6 +84,25 @@ export default function CartScreen() {
           nav.navigate('locationOptions');
         }}
       />
+
+      <BottomSheetModal
+        ref={bottomSheetRef}
+        index={0}
+        snapPoints={snapPoints}
+        enablePanDownToClose
+        enableDynamicSizing={false}
+        backdropComponent={renderBackdrop}
+        backgroundStyle={styles.sheetBackground}
+        handleIndicatorStyle={styles.handle}
+        onDismiss={() => setSelectedProduct(null)}
+      >
+        {selectedProduct && (
+          <ProductDetails
+            product={selectedProduct}
+            onClose={closeProductDetails}
+          />
+        )}
+      </BottomSheetModal>
     </SafeAreaView>
   );
 }
@@ -92,5 +136,17 @@ const styles = StyleSheet.create({
   emptyText: {
     fontFamily: CairoRegular,
     fontSize: 16,
+  },
+  sheetBackground: {
+    backgroundColor: '#fff',
+    borderTopLeftRadius: 24,
+    borderTopRightRadius: 24,
+  },
+  handle: {
+    backgroundColor: '#aaa',
+    width: 45,
+  },
+  bottomSheetBackdrop: {
+    backgroundColor: '#4b4b4b63',
   },
 });

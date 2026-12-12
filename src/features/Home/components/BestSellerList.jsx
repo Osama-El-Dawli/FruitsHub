@@ -8,20 +8,53 @@ import {
 import { FlashList } from '@shopify/flash-list';
 import ProductItem from '../../../components/ProductItem';
 import { useDispatch, useSelector } from 'react-redux';
-import { useCallback, useMemo } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import { CairoRegular } from '../../../utils/fonts';
 import { PRIMARY } from '../../../utils/colors';
-import { useNavigation } from '@react-navigation/native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { getProducts } from '../redux/productsThunk';
+import {
+  BottomSheetBackdrop,
+  BottomSheetModal,
+  BottomSheetScrollView,
+} from '@gorhom/bottom-sheet';
+import ProductDetails from '../ProductDetails';
 
 export default function BestSellerList({ style, ListHeaderComponent }) {
   const { products, loading, error } = useSelector(state => state.products);
+
   const dispatch = useDispatch();
-  const nav = useNavigation();
+
+  const bottomSheetRef = useRef(null);
+  const snapPoints = useMemo(() => ['65%', '90%'], []);
+
+  const [selectedProduct, setSelectedProduct] = useState(null);
+
   const fetchProducts = useCallback(() => {
     dispatch(getProducts());
   }, [dispatch]);
+
+  const openProductDetails = useCallback(product => {
+    setSelectedProduct(product);
+    bottomSheetRef.current?.present();
+  }, []);
+
+  const closeProductDetails = useCallback(() => {
+    bottomSheetRef.current?.dismiss();
+  }, []);
+
+  const renderBackdrop = useCallback(
+    props => (
+      <BottomSheetBackdrop
+      {...props}
+      style={styles.bottomSheetBackdrop}
+        appearsOnIndex={0}
+        disappearsOnIndex={-1}
+        pressBehavior={'close'}
+      />
+    ),
+    [],
+  );
 
   const renderItem = useCallback(
     ({ item, index }) => (
@@ -34,11 +67,7 @@ export default function BestSellerList({ style, ListHeaderComponent }) {
             : undefined
         }
       >
-        <Pressable
-          onPress={() => {
-            nav.navigate('productDetails', { product: item });
-          }}
-        >
+        <Pressable onPress={() => openProductDetails(item)}>
           <View
             style={[
               styles.cell,
@@ -50,7 +79,7 @@ export default function BestSellerList({ style, ListHeaderComponent }) {
         </Pressable>
       </Animated.View>
     ),
-    [],
+    [openProductDetails],
   );
 
   const renderEmpty = useMemo(() => {
@@ -61,6 +90,7 @@ export default function BestSellerList({ style, ListHeaderComponent }) {
         </View>
       );
     }
+
     if (error) {
       return (
         <View style={styles.centeredView}>
@@ -71,20 +101,42 @@ export default function BestSellerList({ style, ListHeaderComponent }) {
         </View>
       );
     }
+
     return null;
   }, [loading, error, fetchProducts]);
 
   return (
-    <FlashList
-      ListHeaderComponent={ListHeaderComponent}
-      ListEmptyComponent={renderEmpty}
-      data={products}
-      style={[{ marginHorizontal: 16 }, style]}
-      numColumns={2}
-      showsVerticalScrollIndicator={false}
-      keyExtractor={(item, index) => String(item?.id ?? index)}
-      renderItem={renderItem}
-    />
+    <>
+      <FlashList
+        ListHeaderComponent={ListHeaderComponent}
+        ListEmptyComponent={renderEmpty}
+        data={products}
+        style={[{ marginHorizontal: 16 }, style]}
+        numColumns={2}
+        showsVerticalScrollIndicator={false}
+        keyExtractor={(item, index) => String(item?.id ?? index)}
+        renderItem={renderItem}
+      />
+
+      <BottomSheetModal
+        ref={bottomSheetRef}
+        backdropComponent={renderBackdrop}
+        index={0}
+        snapPoints={snapPoints}
+        enablePanDownToClose
+        enableDynamicSizing={false}
+        backgroundStyle={styles.sheetBackground}
+        handleIndicatorStyle={styles.handle}
+        onDismiss={() => setSelectedProduct(null)}
+      >
+        {selectedProduct && (
+          <ProductDetails
+            product={selectedProduct}
+            onClose={closeProductDetails}
+          />
+        )}
+      </BottomSheetModal>
+    </>
   );
 }
 
@@ -112,4 +164,16 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontFamily: CairoRegular,
   },
+  sheetBackground: {
+    backgroundColor: '#fff',
+    borderTopLeftRadius: 24,
+    borderTopRightRadius: 24,
+  },
+  handle: {
+    backgroundColor: '#aaa',
+    width: 45,
+  },
+  bottomSheetBackdrop: {
+    backgroundColor: '#4b4b4b63'
+  }
 });
