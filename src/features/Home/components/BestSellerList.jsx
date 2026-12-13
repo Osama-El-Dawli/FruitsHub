@@ -4,20 +4,17 @@ import {
   ActivityIndicator,
   Text,
   Pressable,
+  BackHandler,
 } from 'react-native';
 import { FlashList } from '@shopify/flash-list';
 import ProductItem from '../../../components/ProductItem';
 import { useDispatch, useSelector } from 'react-redux';
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CairoRegular } from '../../../utils/fonts';
 import { PRIMARY } from '../../../utils/colors';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { getProducts } from '../redux/productsThunk';
-import {
-  BottomSheetBackdrop,
-  BottomSheetModal,
-  BottomSheetScrollView,
-} from '@gorhom/bottom-sheet';
+import { BottomSheetBackdrop, BottomSheetModal } from '@gorhom/bottom-sheet';
 import ProductDetails from '../ProductDetails';
 
 export default function BestSellerList({ style, ListHeaderComponent }) {
@@ -27,8 +24,23 @@ export default function BestSellerList({ style, ListHeaderComponent }) {
 
   const bottomSheetRef = useRef(null);
   const snapPoints = useMemo(() => ['65%', '90%'], []);
+  const isSheetOpen = useRef(false);
 
   const [selectedProduct, setSelectedProduct] = useState(null);
+
+  useEffect(() => {
+    const subscription = BackHandler.addEventListener(
+      'hardwareBackPress',
+      () => {
+        if (isSheetOpen.current) {
+          bottomSheetRef.current.dismiss();
+          return true;
+        }
+        return false;
+      },
+    );
+    return () => subscription.remove();
+  }, []);
 
   const fetchProducts = useCallback(() => {
     dispatch(getProducts());
@@ -46,8 +58,8 @@ export default function BestSellerList({ style, ListHeaderComponent }) {
   const renderBackdrop = useCallback(
     props => (
       <BottomSheetBackdrop
-      {...props}
-      style={styles.bottomSheetBackdrop}
+        {...props}
+        style={styles.bottomSheetBackdrop}
         appearsOnIndex={0}
         disappearsOnIndex={-1}
         pressBehavior={'close'}
@@ -127,7 +139,13 @@ export default function BestSellerList({ style, ListHeaderComponent }) {
         enableDynamicSizing={false}
         backgroundStyle={styles.sheetBackground}
         handleIndicatorStyle={styles.handle}
-        onDismiss={() => setSelectedProduct(null)}
+        onDismiss={() => {
+          isSheetOpen.current = false;
+          setSelectedProduct(null);
+        }}
+        onChange={index => {
+          isSheetOpen.current = index >= 0;
+        }}
       >
         {selectedProduct && (
           <ProductDetails
@@ -174,6 +192,6 @@ const styles = StyleSheet.create({
     width: 45,
   },
   bottomSheetBackdrop: {
-    backgroundColor: '#4b4b4b63'
-  }
+    backgroundColor: '#4b4b4b63',
+  },
 });

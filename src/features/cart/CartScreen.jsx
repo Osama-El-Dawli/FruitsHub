@@ -1,5 +1,11 @@
-import { View, Text, StyleSheet, Pressable } from 'react-native';
-import React, { useCallback, useMemo, useRef, useState } from 'react';
+import { View, Text, StyleSheet, Pressable, BackHandler } from 'react-native';
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import CustomHeader from '../../components/CustomHeader';
 import { PRIMARY } from '../../utils/colors';
@@ -20,6 +26,21 @@ export default function CartScreen() {
   const bottomSheetRef = useRef(null);
   const snapPoints = useMemo(() => ['65%', '90%'], []);
   const [selectedProduct, setSelectedProduct] = useState(null);
+  const isSheetOpen = useRef(false);
+
+  useEffect(() => {
+    const subscription = BackHandler.addEventListener(
+      'hardwareBackPress',
+      () => {
+        if (isSheetOpen.current) {
+          bottomSheetRef.current.dismiss();
+          return true;
+        }
+        return false;
+      },
+    );
+    return () => subscription.remove();
+  }, []);
 
   const openProductDetails = useCallback(product => {
     setSelectedProduct(product);
@@ -94,7 +115,13 @@ export default function CartScreen() {
         backdropComponent={renderBackdrop}
         backgroundStyle={styles.sheetBackground}
         handleIndicatorStyle={styles.handle}
-        onDismiss={() => setSelectedProduct(null)}
+        onChange={index => {
+          isSheetOpen.current = index >= 0;
+        }}
+        onDismiss={() => {
+          isSheetOpen.create = false;
+          setSelectedProduct(null);
+        }}
       >
         {selectedProduct && (
           <ProductDetails
