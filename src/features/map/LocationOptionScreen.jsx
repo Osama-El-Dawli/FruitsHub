@@ -16,7 +16,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import CustomButton from '../../components/CustomButton';
 import LocationPreview from './components/LocationPreview';
 import { resetCart } from '../cart/redux/cartSlice';
-import { SelectCurrentLocation } from './redux/locationThunk'; // عدّل المسار لو مختلف
+import { SelectCurrentLocation } from './redux/locationThunk';
 
 const options = [
   {
